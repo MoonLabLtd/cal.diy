@@ -219,21 +219,21 @@ class DestinationCalendar {
   externalId!: string;
 
   @IsEmail()
-  @ApiProperty({ type: String, nullable: true })
-  primaryEmail!: string | null;
+  @ApiPropertyOptional({ type: String, nullable: true })
+  primaryEmail?: string | null;
 
   @IsInt()
-  @ApiProperty({ nullable: true })
-  userId!: number | null;
+  @ApiPropertyOptional({ nullable: true })
+  userId?: number | null;
 
   @IsOptional()
   @IsInt()
-  @ApiProperty({ type: Number, nullable: true })
-  eventTypeId!: number | null;
+  @ApiPropertyOptional({ type: Number, nullable: true })
+  eventTypeId?: number | null;
 
   @IsInt()
-  @ApiProperty({ type: Number, nullable: true })
-  credentialId!: number | null;
+  @ApiPropertyOptional({ type: Number, nullable: true })
+  credentialId?: number | null;
 
   @IsString()
   @IsOptional()
