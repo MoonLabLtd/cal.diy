@@ -4771,5 +4771,18 @@
   "user_updated_successfully": "User updated successfully.",
   "error_updating_user": "There was an error updating this user.",
   "please_reschedule": "Please reschedule.",
+  "clients": "Clients",
+  "clients_description": "View all unique clients who have booked with you.",
+  "client_detail": "Client Detail",
+  "client_detail_description": "View booking history for {{email}}",
+  "client_not_found": "Client not found or no bookings for this client.",
+  "no_clients_found": "No clients found. When someone books with you, they will appear here.",
+  "total_bookings": "Total Bookings",
+  "total_spent": "Total Spent",
+  "last_booking_date": "Last Booking",
+  "first_booking_date": "First Booking",
+  "search_by_name_or_email": "Search by name or email",
+  "back_to_clients": "Back to Clients",
+  "view_booking": "View Booking",
   "ADD_NEW_STRINGS_ABOVE_THIS_LINE_TO_PREVENT_MERGE_CONFLICTS": "↑↑↑↑↑↑↑↑↑↑↑↑↑ Add your new strings above here ↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑"
 }
