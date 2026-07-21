@@ -250,6 +250,7 @@ const selectStatementToGetBookingForCalEventBuilder = {
       bookingFields: true,
       metadata: true,
       eventName: true,
+      eventTypeColor: true,
       team: {
         select: {
           id: true,
