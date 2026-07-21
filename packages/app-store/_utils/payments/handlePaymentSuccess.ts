@@ -1,5 +1,6 @@
 import { eventTypeAppMetadataOptionalSchema } from "@calcom/app-store/zod-utils";
 import { sendScheduledEmailsAndSMS } from "@calcom/emails/email-manager";
+import type { EventNameObjectType } from "@calcom/features/eventtypes/lib/eventNaming";
 import { doesBookingRequireConfirmation } from "@calcom/features/bookings/lib/doesBookingRequireConfirmation";
 import EventManager, { placeholderCreatedEvent } from "@calcom/features/bookings/lib/EventManager";
 import { getAllCredentialsIncludeServiceAccountKey } from "@calcom/features/bookings/lib/getAllCredentialsForUsersOnEvent/getAllCredentials";
@@ -208,7 +209,19 @@ export async function handlePaymentSuccess(params: {
       log.debug(`handling booking request for eventId ${eventType.id}`);
     }
   } else if (areEmailsEnabled) {
-    await sendScheduledEmailsAndSMS({ ...evt }, undefined, undefined, undefined, eventType.metadata);
+    const eventNameObject: EventNameObjectType = {
+      attendeeName: evt.attendees[0]?.name || "Nameless",
+      eventType: booking.eventType?.title || "",
+      eventName: booking.eventType?.eventName,
+      teamName: evt.team?.name || null,
+      host: evt.organizer.name || "Nameless",
+      location: booking.location,
+      eventDuration: booking.eventType?.length || 0,
+      bookingFields: (booking.eventType?.bookingFields as Prisma.JsonObject) || null,
+      t: evt.organizer.language.translate,
+    };
+
+    await sendScheduledEmailsAndSMS({ ...evt }, eventNameObject, undefined, undefined, eventType.metadata);
   }
 
   throw new HttpCode({
