@@ -1,4 +1,7 @@
 import { eventTypeAppMetadataOptionalSchema } from "@calcom/app-store/zod-utils";
+import type { EventNameObjectType } from "@calcom/features/eventtypes/lib/eventNaming";
+import dayjs from "@calcom/dayjs";
+import { getEventName } from "@calcom/features/eventtypes/lib/eventNaming";
 import { sendScheduledEmailsAndSMS } from "@calcom/emails/email-manager";
 import type { EventManagerUser } from "@calcom/features/bookings/lib/EventManager";
 import EventManager from "@calcom/features/bookings/lib/EventManager";
@@ -28,6 +31,7 @@ export async function handleConfirmation(args: {
   bookingId: number;
   booking: {
     startTime: Date;
+    endTime: Date;
     id: number;
     uid: string;
     eventType: {
@@ -39,6 +43,8 @@ export async function handleConfirmation(args: {
       requiresConfirmation: boolean;
       metadata?: Prisma.JsonValue;
       title: string;
+      eventName?: string | null;
+      bookingFields?: Prisma.JsonValue | null;
       team?: {
         parentId: number | null;
       } | null;
@@ -99,6 +105,18 @@ export async function handleConfirmation(args: {
       metadata.entryPoints = results[0].createdEvent?.entryPoints;
     }
     try {
+      const eventNameObject: EventNameObjectType = {
+        attendeeName: evt.attendees[0]?.name || "Nameless",
+        eventType: eventType?.title || "",
+        eventName: eventType?.eventName,
+        teamName: evt.team?.name || null,
+        host: evt.organizer.name || "Nameless",
+        location: booking.location,
+        eventDuration: dayjs(booking.startTime).diff(booking.endTime, "minutes"),
+        bookingFields: (eventType?.bookingFields as Prisma.JsonObject) || null,
+        t: evt.organizer.language.translate,
+      };
+
       const isHostConfirmationEmailsDisabled =
         eventTypeMetadata?.disableStandardEmails?.confirmation?.host || false;
       const isAttendeeConfirmationEmailDisabled =
@@ -107,7 +125,7 @@ export async function handleConfirmation(args: {
       if (emailsEnabled) {
         await sendScheduledEmailsAndSMS(
           { ...evt, additionalInformation: metadata },
-          undefined,
+          eventNameObject,
           isHostConfirmationEmailsDisabled,
           isAttendeeConfirmationEmailDisabled,
           eventTypeMetadata
@@ -195,9 +213,10 @@ export async function handleConfirmation(args: {
         select: {
           eventType: {
             select: {
-              slug: true,
-              bookingFields: true,
-              schedulingType: true,
+             slug: true,
+             eventName: true,
+             bookingFields: true,
+             schedulingType: true,
               hosts: {
                 select: {
                   user: {
@@ -258,11 +277,12 @@ export async function handleConfirmation(args: {
       },
       select: {
         eventType: {
-          select: {
-            slug: true,
-            bookingFields: true,
-            schedulingType: true,
-            owner: {
+         select: {
+           slug: true,
+           eventName: true,
+           bookingFields: true,
+           schedulingType: true,
+           owner: {
               select: {
                 hideBranding: true,
               },

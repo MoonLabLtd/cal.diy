@@ -1,4 +1,5 @@
 import { sendScheduledEmailsAndSMS } from "@calcom/emails/email-manager";
+import type { EventNameObjectType } from "@calcom/features/eventtypes/lib/eventNaming";
 import { getCalEventResponses } from "@calcom/features/bookings/lib/getCalEventResponses";
 import { scheduleNoShowTriggers } from "@calcom/features/bookings/lib/handleNewBooking/scheduleNoShowTriggers";
 import {
@@ -10,6 +11,7 @@ import { isPrismaObjOrUndefined } from "@calcom/lib/isPrismaObj";
 import logger from "@calcom/lib/logger";
 import { getTimeFormatStringFromUserTimeFormat } from "@calcom/lib/timeFormat";
 import { prisma } from "@calcom/prisma";
+import type { Prisma } from "@calcom/prisma/client";
 import { BookingStatus } from "@calcom/prisma/enums";
 import { bookingMetadataSchema, EventTypeMetaDataSchema } from "@calcom/prisma/zod-utils";
 import type { TrpcSessionUser } from "@calcom/trpc/server/types";
@@ -128,11 +130,12 @@ export const Handler = async ({ ctx, input }: Options) => {
       responses: true,
       metadata: true,
       eventType: {
-        select: {
-          id: true,
-          owner: true,
-          teamId: true,
-          title: true,
+       select: {
+         id: true,
+         eventName: true,
+         owner: true,
+         teamId: true,
+         title: true,
           slug: true,
           requiresConfirmation: true,
           currency: true,
@@ -257,11 +260,23 @@ export const Handler = async ({ ctx, input }: Options) => {
 
   const eventTypeMetadata = EventTypeMetaDataSchema.parse(updatedBooking?.eventType?.metadata);
 
+  const eventNameObject: EventNameObjectType = {
+    attendeeName: evt.attendees[0]?.name || "Nameless",
+    eventType: eventType?.title || "",
+    eventName: eventType?.eventName,
+    teamName: evt.team?.name || null,
+    host: evt.organizer.name || "Nameless",
+    location: updatedBooking.location,
+    eventDuration: eventType?.length || 0,
+    bookingFields: (eventType?.bookingFields as Prisma.JsonObject) || null,
+    t: evt.organizer.language.translate,
+  };
+
   await sendScheduledEmailsAndSMS(
     {
       ...evt,
     },
-    undefined,
+    eventNameObject,
     false,
     false,
     eventTypeMetadata

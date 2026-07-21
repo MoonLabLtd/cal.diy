@@ -78,6 +78,7 @@ export async function getBooking(bookingId: number) {
             },
           },
           slug: true,
+          eventName: true,
           schedulingType: true,
           bookingFields: true,
           team: {
