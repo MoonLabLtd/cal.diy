@@ -282,6 +282,9 @@ export interface GetAvailabilityParams {
   selectedCalendars: IntegrationCalendar[];
   mode: CalendarFetchMode;
   fallbackToPrimary?: boolean;
+  ignoreAllDayEvents?: boolean;
+  fallbackToPrimary?: boolean;
+  ignoreAllDayEvents?: boolean;
 }
 
 /**
