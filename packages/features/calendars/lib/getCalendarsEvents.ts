@@ -1,4 +1,5 @@
 import process from "node:process";
+import { filterAllDayEvents } from "@calcom/features/calendars/lib/filterAllDayEvents";
 import { getCalendar } from "@calcom/app-store/_utils/getCalendar";
 import { symmetricDecrypt } from "@calcom/lib/crypto";
 import { decryptSecret } from "@calcom/lib/crypto/keyring";
@@ -20,7 +21,8 @@ export const getCalendarsEventsWithTimezones = async (
   withCredentials: CredentialForCalendarService[],
   dateFrom: string,
   dateTo: string,
-  selectedCalendars: SelectedCalendar[]
+  selectedCalendars: SelectedCalendar[],
+  ignoreAllDayEvents?: boolean
 ): Promise<(EventBusyDate & { timeZone: string })[][]> => {
   const calendarCredentials = withCredentials
     .filter((credential) => credential.type === "google_calendar")
@@ -77,6 +79,7 @@ export const getCalendarsEventsWithTimezones = async (
         selectedCalendars: passedSelectedCalendars,
         mode: "slots",
         fallbackToPrimary: allowFallbackToPrimary,
+        ignoreAllDayEvents,
       })) || [];
 
     return eventBusyDates.map((event) => ({
@@ -93,7 +96,8 @@ const getCalendarsEvents = async (
   dateFrom: string,
   dateTo: string,
   selectedCalendars: SelectedCalendar[],
-  mode: CalendarFetchMode
+  mode: CalendarFetchMode,
+  ignoreAllDayEvents?: boolean
 ): Promise<EventBusyDate[][]> => {
   const calendarCredentials = withCredentials
     .filter((credential) => credential.type.endsWith("_calendar"))
@@ -187,6 +191,7 @@ const getCalendarsEvents = async (
       selectedCalendars: passedSelectedCalendars,
       mode,
       fallbackToPrimary: allowFallbackToPrimary,
+      ignoreAllDayEvents,
     });
     performance.mark("eventBusyDatesEnd");
     performance.measure(
@@ -195,7 +200,9 @@ const getCalendarsEvents = async (
       "eventBusyDatesEnd"
     );
 
-    return eventBusyDates.map((a) => ({
+    const filteredEventBusyDates = filterAllDayEvents(eventBusyDates, ignoreAllDayEvents);
+    
+    return filteredEventBusyDates.map((a) => ({
       ...a,
       source: `${appId}`,
     }));

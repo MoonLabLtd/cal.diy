@@ -1,5 +1,6 @@
 import process from "node:process";
 import { ALL_APPS } from "@calcom/app-store/utils";
+import { getGoogleCalendarColorIdForEventType } from "@calcom/app-store/googlecalendar/lib/googleCalendarColorUtils";
 import { getAssignmentReasonCategory } from "@calcom/features/bookings/lib/getAssignmentReasonCategory";
 import { getCalEventResponses } from "@calcom/features/bookings/lib/getCalEventResponses";
 import type { BookingRepository } from "@calcom/features/bookings/repositories/BookingRepository";
@@ -19,7 +20,7 @@ import type {
   User,
 } from "@calcom/prisma/client";
 import type { SchedulingType } from "@calcom/prisma/enums";
-import { bookingResponses as bookingResponsesSchema } from "@calcom/prisma/zod-utils";
+import { bookingResponses as bookingResponsesSchema, eventTypeColor as eventTypeColorSchema } from "@calcom/prisma/zod-utils";
 import type { AppsStatus, CalEventResponses, CalendarEvent, Person } from "@calcom/types/Calendar";
 import type { VideoCallData } from "@calcom/types/VideoApiAdapter";
 import type { TFunction } from "i18next";
@@ -32,6 +33,12 @@ type CalendarEventRequiredFields = Required<
 >;
 type CalendarEventBuilderInit = CalendarEventRequiredFields & Partial<CalendarEvent>;
 const APP_TYPE_TO_NAME_MAP = new Map<string, string>(ALL_APPS.map((app) => [app.type, app.name]));
+
+function safeParseEventTypeColor(color: Prisma.JsonValue | undefined) {
+  if (!color) return null;
+  const parsed = eventTypeColorSchema.safeParse(color);
+  return parsed.success ? parsed.data : null;
+}
 
 async function _buildPersonFromUser(
   user: Pick<User, "id" | "name" | "locale" | "username" | "email" | "timeFormat" | "timeZone">
@@ -186,6 +193,7 @@ export class CalendarEventBuilder {
         customReplyToEmail: eventType.customReplyToEmail,
         disableRescheduling: eventType.disableRescheduling ?? false,
         disableCancelling: eventType.disableCancelling ?? false,
+        eventTypeColor: eventType.eventTypeColor,
       })
       .withMetadataAndResponses({
         additionalNotes,
@@ -317,6 +325,7 @@ export class CalendarEventBuilder {
     customReplyToEmail?: string | null;
     disableRescheduling?: boolean;
     disableCancelling?: boolean;
+    eventTypeColor?: Prisma.JsonValue;
   }) {
     this.event = {
       ...this.event,
@@ -333,6 +342,7 @@ export class CalendarEventBuilder {
       customReplyToEmail: eventType.customReplyToEmail,
       disableRescheduling: eventType.disableRescheduling ?? false,
       disableCancelling: eventType.disableCancelling ?? false,
+      googleCalendarColorId: getGoogleCalendarColorIdForEventType(safeParseEventTypeColor(eventType.eventTypeColor)),
     };
     return this;
   }

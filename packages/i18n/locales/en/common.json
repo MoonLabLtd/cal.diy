@@ -4771,5 +4771,12 @@
   "user_updated_successfully": "User updated successfully.",
   "error_updating_user": "There was an error updating this user.",
   "please_reschedule": "Please reschedule.",
-  "ADD_NEW_STRINGS_ABOVE_THIS_LINE_TO_PREVENT_MERGE_CONFLICTS": "↑↑↑↑↑↑↑↑↑↑↑↑↑ Add your new strings above here ↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑"
+  "ADD_NEW_STRINGS_ABOVE_THIS_LINE_TO_PREVENT_MERGE_CONFLICTS": "↑↑↑↑↑↑↑↑↑↑↑↑↑ Add your new strings above here ↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑↑",
+  "ignore_all_day_events": "Ignore all-day events",
+  "ignore_all_day_events_description": "Prevent all-day calendar events from blocking bookable availability, even if marked as Free/Transparent",
+  "ignore_all_day_events_global_default": "Global default for ignoring all-day events",
+  "ignore_all_day_events_override": "Override all-day events setting",
+  "use_global_default": "Use global default",
+  "always_ignore": "Always ignore all-day events",
+  "always_include": "Always include all-day events"
 }

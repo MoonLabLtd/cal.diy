@@ -230,6 +230,8 @@ export interface CalendarEvent {
     category: string; // Translated label like "Routed", "Reassigned", etc.
     details?: string | null; // The detailed reason string
   } | null;
+  /** Google Calendar color ID for the event (1-11). Synced from event type color. */
+  googleCalendarColorId?: string | null;
 }
 
 export interface EntryPoint {
@@ -280,6 +282,9 @@ export interface GetAvailabilityParams {
   selectedCalendars: IntegrationCalendar[];
   mode: CalendarFetchMode;
   fallbackToPrimary?: boolean;
+  ignoreAllDayEvents?: boolean;
+  fallbackToPrimary?: boolean;
+  ignoreAllDayEvents?: boolean;
 }
 
 /**

@@ -201,6 +201,7 @@ class GoogleCalendarService implements Calendar {
       reminders: this.getReminders(customReminderMinutes),
       guestsCanSeeOtherGuests: calEvent.seatsPerTimeSlot ? calEvent.seatsShowAttendees : true,
       iCalUID: calEvent.iCalUID,
+      colorId: calEvent.googleCalendarColorId ?? undefined,
     };
     if (calEvent.hideCalendarEventDetails) {
       payload.visibility = "private";
@@ -379,6 +380,7 @@ class GoogleCalendarService implements Calendar {
       attendees: this.getAttendees({ event, hostExternalCalendarId: externalCalendarId }),
       reminders: this.getReminders(customReminderMinutes),
       guestsCanSeeOtherGuests: event.seatsPerTimeSlot ? event.seatsShowAttendees : true,
+      colorId: event.googleCalendarColorId ?? undefined,
     };
 
     if (event.location) {

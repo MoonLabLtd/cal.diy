@@ -2,6 +2,7 @@ import dayjs from "@calcom/dayjs";
 import type { BookingRepository } from "@calcom/features/bookings/repositories/BookingRepository";
 import { getBusyCalendarTimes } from "@calcom/features/calendars/lib/CalendarManager";
 import { getDefinedBufferTimes } from "@calcom/features/eventtypes/lib/getDefinedBufferTimes";
+import { getIgnoreAllDayEventsSetting } from "@calcom/features/calendars/lib/getIgnoreAllDayEventsSetting";
 import { subtract } from "@calcom/features/schedules/lib/date-ranges";
 import { stringToDayjs } from "@calcom/lib/dayjs";
 import { intervalLimitKeyToUnit } from "@calcom/lib/intervalLimits/intervalLimit";
@@ -194,12 +195,21 @@ export class BusyTimesService {
     if (credentials?.length > 0 && !bypassBusyCalendarTimes) {
       const startConnectedCalendarsGet = performance.now();
 
+
+      // Determine if all-day events should be ignored based on event type override or user global setting
+      const ignoreAllDayEvents = await getIgnoreAllDayEventsSetting({
+        userId,
+        eventTypeId,
+      });
+
       const calendarBusyTimesQuery = await getBusyCalendarTimes(
         credentials,
         startTime,
         endTime,
         selectedCalendars,
-        mode
+        mode,
+        undefined, // includeTimeZone
+        ignoreAllDayEvents
       );
 
       if (!calendarBusyTimesQuery.success) {

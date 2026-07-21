@@ -307,7 +307,8 @@ export const getBusyCalendarTimes = async (
   dateTo: string,
   selectedCalendars: SelectedCalendar[],
   mode?: CalendarFetchMode,
-  includeTimeZone?: boolean
+  includeTimeZone?: boolean,
+  ignoreAllDayEvents?: boolean
 ) => {
   let results: (EventBusyDate & { timeZone?: string })[][] = [];
 
@@ -344,7 +345,8 @@ export const getBusyCalendarTimes = async (
         startDate,
         endDate,
         selectedCalendars,
-        mode ?? "slots"
+        mode ?? "slots",
+        ignoreAllDayEvents
       );
     }
   } catch (e) {
