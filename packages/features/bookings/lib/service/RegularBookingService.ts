@@ -1286,8 +1286,8 @@ async function handler(
   const customInputs = getCustomInputsResponses(reqBody, eventType.customInputs);
   const attendeesList = [...invitee, ...guests];
 
-  const responses = reqBody.responses || null;
-  const evtName = !eventType?.isDynamic ? eventType.eventName : responses?.title;
+  const responses = reqBody.calEventResponses || null;
+  const evtName = !eventType?.isDynamic ? eventType.eventName : responses?.title?.value;
   const eventNameObject = {
     //TODO: Can we have an unnamed attendee? If not, I would really like to throw an error here.
     attendeeName: fullName || "Nameless",
