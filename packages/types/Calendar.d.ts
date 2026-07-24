@@ -209,6 +209,10 @@ export interface CalendarEvent {
   hideOrganizerEmail?: boolean;
   disableCancelling?: boolean;
   disableRescheduling?: boolean;
+  eventTypeColor?: {
+    lightEventTypeColor: string;
+    darkEventTypeColor: string;
+  } | null;
 
   // It has responses to all the fields(system + user)
   responses?: CalEventResponses | null;
