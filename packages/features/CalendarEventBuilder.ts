@@ -228,7 +228,8 @@ export class CalendarEventBuilder {
             profiles: user.profiles ?? [],
           },
         } satisfies EventTypeBrandingData)
-      );
+      )
+      .withEventTypeColor(eventType.eventTypeColor);
 
     // Seats
     if (seatsReferences?.length && bookingResponses) {
@@ -526,6 +527,14 @@ export class CalendarEventBuilder {
     this.event = {
       ...this.event,
       hideBranding,
+    };
+    return this;
+  }
+
+  withEventTypeColor(eventTypeColor?: { lightEventTypeColor: string; darkEventTypeColor: string } | null) {
+    this.event = {
+      ...this.event,
+      eventTypeColor,
     };
     return this;
   }

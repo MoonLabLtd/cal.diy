@@ -54,6 +54,7 @@ export class BusyTimesService {
     bypassBusyCalendarTimes: boolean;
     silentlyHandleCalendarFailures?: boolean;
     mode?: CalendarFetchMode;
+    ignoreAllDayEvents?: boolean;
   }) {
     const {
       credentials,
@@ -72,6 +73,7 @@ export class BusyTimesService {
       bypassBusyCalendarTimes = false,
       silentlyHandleCalendarFailures = false,
       mode,
+      ignoreAllDayEvents,
     } = params;
 
     logger.silly(
@@ -199,7 +201,9 @@ export class BusyTimesService {
         startTime,
         endTime,
         selectedCalendars,
-        mode
+        mode,
+        undefined,
+        params.ignoreAllDayEvents
       );
 
       if (!calendarBusyTimesQuery.success) {

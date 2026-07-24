@@ -137,7 +137,7 @@ class ICSFeedCalendarService implements Calendar {
   };
 
   async getAvailability(params: GetAvailabilityParams): Promise<EventBusyDate[]> {
-    const { dateFrom, dateTo, selectedCalendars } = params;
+    const { dateFrom, dateTo, selectedCalendars, ignoreAllDayEvents } = params;
     const startISOString = new Date(dateFrom).toISOString();
 
     const calendars = await this.fetchCalendars();
@@ -160,6 +160,14 @@ class ICSFeedCalendarService implements Calendar {
         const event = new ICAL.Event(vevent);
         const title = String(vevent.getFirstPropertyValue("summary"));
         const dtstartProperty = vevent.getFirstProperty("dtstart");
+
+        // Check if this is an all-day event (DATE type instead of DATETIME)
+        // In ICAL.js, all-day events have isDate property set to true
+        const isAllDayEvent = event.startDate?.isDate === true;
+
+        // Filter out all-day events if the setting is enabled
+        if (ignoreAllDayEvents && isAllDayEvent) return;
+
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const tzidFromDtstart = dtstartProperty ? (dtstartProperty as any).jCal[1].tzid : undefined;
 

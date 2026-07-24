@@ -153,6 +153,12 @@ enum CancellationReasonRequirement {
   OPTIONAL_BOTH
 }
 
+enum IgnoreAllDayEventsOption {
+  USE_GLOBAL_DEFAULT @map("use_global_default")
+  ALWAYS_IGNORE @map("always_ignore")
+  ALWAYS_INCLUDE @map("always_include")
+}
+
 model EventType {
   id                Int     @id @default(autoincrement())
   /// @zod.string.min(1)
@@ -231,6 +237,8 @@ model EventType {
   schedulingType                           SchedulingType?
   schedule                                 Schedule?              @relation(fields: [scheduleId], references: [id])
   scheduleId                               Int?
+  /// Option to ignore all-day events from availability checks
+  ignoreAllDayEvents                       IgnoreAllDayEventsOption @default(USE_GLOBAL_DEFAULT)
   allowReschedulingCancelledBookings       Boolean?               @default(false)
   // price is deprecated. It has now moved to metadata.apps.stripe.price. Plan to drop this column.
   price                                    Int                    @default(0)
@@ -444,6 +452,8 @@ model User {
   destinationCalendar DestinationCalendar?
   // participate in dynamic group booking or not
   allowDynamicBooking Boolean?             @default(true)
+  // Global default for ignoring all-day events in availability checks
+  ignoreAllDayEvents   Boolean             @default(false)
 
   // participate in SEO indexing or not
   allowSEOIndexing Boolean? @default(true)
