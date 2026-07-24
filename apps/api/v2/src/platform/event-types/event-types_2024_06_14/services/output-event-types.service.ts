@@ -220,10 +220,7 @@ export class OutputEventTypesService_2024_06_14 {
       minimumRescheduleNotice
     );
     const disableCancellingOutput = this.transformDisableCancelling(disableCancelling);
-    const calVideoSettingsOutput = this.transformCalVideoSettings(
-      calVideoSettings,
-      canSendCalVideoTranscriptionEmails
-    );
+    const calVideoSettingsOutput = this.transformCalVideoSettings(calVideoSettings);
 
     return {
       id,
@@ -511,17 +508,11 @@ export class OutputEventTypesService_2024_06_14 {
     return { disabled: disableCancelling === true };
   }
 
-  transformCalVideoSettings(
-    calVideoSettings: CalVideoSettings | null | undefined,
-    canSendCalVideoTranscriptionEmails: boolean | null | undefined
-  ) {
-    if (!calVideoSettings && canSendCalVideoTranscriptionEmails === undefined) {
+  transformCalVideoSettings(calVideoSettings: CalVideoSettings | null | undefined) {
+    if (!calVideoSettings) {
       return undefined;
     }
 
-    return {
-      ...calVideoSettings,
-      sendTranscriptionEmails: canSendCalVideoTranscriptionEmails ?? true,
-    };
+    return calVideoSettings;
   }
 }

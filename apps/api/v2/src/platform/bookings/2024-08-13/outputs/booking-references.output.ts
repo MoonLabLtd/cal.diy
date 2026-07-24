@@ -1,5 +1,5 @@
 import { ApiProperty, ApiPropertyOptional } from "@nestjs/swagger";
-import { IsEnum, IsNumber, IsString } from "class-validator";
+import { IsEnum, IsNumber, IsOptional, IsString } from "class-validator";
 
 import { SUCCESS_STATUS, ERROR_STATUS } from "@calcom/platform-constants";
 
@@ -17,11 +17,11 @@ export class BookingReference {
   eventUid!: string;
 
   @IsString()
-  @ApiProperty({
+  @IsOptional()
+  @ApiPropertyOptional({
     description: "The id of the calendar the event is created in",
-    nullable: true,
   })
-  destinationCalendarId!: string | null;
+  destinationCalendarId?: string | null;
 
   @IsNumber()
   @ApiProperty({
