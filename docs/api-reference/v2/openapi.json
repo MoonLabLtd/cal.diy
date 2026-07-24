@@ -39,7 +39,9 @@
             }
           }
         },
-        "tags": ["Api Keys"]
+        "tags": [
+          "Api Keys"
+        ]
       }
     },
     "/v2/bookings": {
@@ -116,7 +118,9 @@
             }
           }
         },
-        "tags": ["Bookings"]
+        "tags": [
+          "Bookings"
+        ]
       },
       "get": {
         "operationId": "BookingsController_2024_08_13_getBookings",
@@ -143,7 +147,13 @@
               "type": "array",
               "items": {
                 "type": "string",
-                "enum": ["upcoming", "recurring", "past", "cancelled", "unconfirmed"]
+                "enum": [
+                  "upcoming",
+                  "recurring",
+                  "past",
+                  "cancelled",
+                  "unconfirmed"
+                ]
               }
             }
           },
@@ -284,7 +294,10 @@
             "description": "Sort results by their start time in ascending or descending order.",
             "schema": {
               "example": "?sortStart=asc OR ?sortStart=desc",
-              "enum": ["asc", "desc"],
+              "enum": [
+                "asc",
+                "desc"
+              ],
               "type": "string"
             }
           },
@@ -295,7 +308,10 @@
             "description": "Sort results by their end time in ascending or descending order.",
             "schema": {
               "example": "?sortEnd=asc OR ?sortEnd=desc",
-              "enum": ["asc", "desc"],
+              "enum": [
+                "asc",
+                "desc"
+              ],
               "type": "string"
             }
           },
@@ -306,7 +322,10 @@
             "description": "Sort results by their creation time (when booking was made) in ascending or descending order.",
             "schema": {
               "example": "?sortCreated=asc OR ?sortCreated=desc",
-              "enum": ["asc", "desc"],
+              "enum": [
+                "asc",
+                "desc"
+              ],
               "type": "string"
             }
           },
@@ -317,7 +336,10 @@
             "description": "Sort results by their updated time (for example when booking status changes) in ascending or descending order.",
             "schema": {
               "example": "?sortUpdated=asc OR ?sortUpdated=desc",
-              "enum": ["asc", "desc"],
+              "enum": [
+                "asc",
+                "desc"
+              ],
               "type": "string"
             }
           },
@@ -365,7 +387,9 @@
             }
           }
         },
-        "tags": ["Bookings"]
+        "tags": [
+          "Bookings"
+        ]
       }
     },
     "/v2/bookings/by-seat/{seatUid}": {
@@ -432,7 +456,9 @@
             }
           }
         },
-        "tags": ["Bookings"]
+        "tags": [
+          "Bookings"
+        ]
       }
     },
     "/v2/bookings/{bookingUid}": {
@@ -499,7 +525,9 @@
             }
           }
         },
-        "tags": ["Bookings"]
+        "tags": [
+          "Bookings"
+        ]
       }
     },
     "/v2/bookings/{bookingUid}/recordings": {
@@ -548,7 +576,9 @@
             }
           }
         },
-        "tags": ["Bookings"]
+        "tags": [
+          "Bookings"
+        ]
       }
     },
     "/v2/bookings/{bookingUid}/transcripts": {
@@ -597,7 +627,9 @@
             }
           }
         },
-        "tags": ["Bookings"]
+        "tags": [
+          "Bookings"
+        ]
       }
     },
     "/v2/bookings/{bookingUid}/reschedule": {
@@ -682,7 +714,9 @@
             }
           }
         },
-        "tags": ["Bookings"]
+        "tags": [
+          "Bookings"
+        ]
       }
     },
     "/v2/bookings/{bookingUid}/cancel": {
@@ -767,7 +801,9 @@
             }
           }
         },
-        "tags": ["Bookings"]
+        "tags": [
+          "Bookings"
+        ]
       }
     },
     "/v2/bookings/{bookingUid}/mark-absent": {
@@ -826,7 +862,9 @@
             }
           }
         },
-        "tags": ["Bookings"]
+        "tags": [
+          "Bookings"
+        ]
       }
     },
     "/v2/bookings/{bookingUid}/reassign": {
@@ -875,7 +913,9 @@
             }
           }
         },
-        "tags": ["Bookings"]
+        "tags": [
+          "Bookings"
+        ]
       }
     },
     "/v2/bookings/{bookingUid}/reassign/{userId}": {
@@ -942,7 +982,9 @@
             }
           }
         },
-        "tags": ["Bookings"]
+        "tags": [
+          "Bookings"
+        ]
       }
     },
     "/v2/bookings/{bookingUid}/confirm": {
@@ -991,7 +1033,9 @@
             }
           }
         },
-        "tags": ["Bookings"]
+        "tags": [
+          "Bookings"
+        ]
       }
     },
     "/v2/bookings/{bookingUid}/decline": {
@@ -1050,7 +1094,9 @@
             }
           }
         },
-        "tags": ["Bookings"]
+        "tags": [
+          "Bookings"
+        ]
       }
     },
     "/v2/bookings/{bookingUid}/calendar-links": {
@@ -1099,7 +1145,9 @@
             }
           }
         },
-        "tags": ["Bookings"]
+        "tags": [
+          "Bookings"
+        ]
       }
     },
     "/v2/bookings/{bookingUid}/references": {
@@ -1166,7 +1214,9 @@
             }
           }
         },
-        "tags": ["Bookings"]
+        "tags": [
+          "Bookings"
+        ]
       }
     },
     "/v2/bookings/{bookingUid}/conferencing-sessions": {
@@ -1215,7 +1265,9 @@
             }
           }
         },
-        "tags": ["Bookings"]
+        "tags": [
+          "Bookings"
+        ]
       }
     },
     "/v2/bookings/{bookingUid}/location": {
@@ -1273,7 +1325,9 @@
             }
           }
         },
-        "tags": ["Bookings"]
+        "tags": [
+          "Bookings"
+        ]
       }
     },
     "/v2/bookings/{bookingUid}/attendees": {
@@ -1321,7 +1375,9 @@
             }
           }
         },
-        "tags": ["Bookings / Attendees"]
+        "tags": [
+          "Bookings / Attendees"
+        ]
       },
       "post": {
         "operationId": "BookingAttendeesController_2024_08_13_addAttendee",
@@ -1377,7 +1433,9 @@
             }
           }
         },
-        "tags": ["Bookings / Attendees"]
+        "tags": [
+          "Bookings / Attendees"
+        ]
       }
     },
     "/v2/bookings/{bookingUid}/attendees/{attendeeId}": {
@@ -1433,7 +1491,9 @@
             }
           }
         },
-        "tags": ["Bookings / Attendees"]
+        "tags": [
+          "Bookings / Attendees"
+        ]
       },
       "delete": {
         "operationId": "BookingAttendeesController_2024_08_13_removeAttendee",
@@ -1487,7 +1547,9 @@
             }
           }
         },
-        "tags": ["Bookings / Attendees"]
+        "tags": [
+          "Bookings / Attendees"
+        ]
       }
     },
     "/v2/bookings/{bookingUid}/guests": {
@@ -1545,7 +1607,9 @@
             }
           }
         },
-        "tags": ["Bookings / Guests"]
+        "tags": [
+          "Bookings / Guests"
+        ]
       }
     },
     "/v2/calendars/connections": {
@@ -1576,7 +1640,9 @@
             }
           }
         },
-        "tags": ["Cal Unified Calendars"]
+        "tags": [
+          "Cal Unified Calendars"
+        ]
       }
     },
     "/v2/calendars/connections/{connectionId}/events": {
@@ -1655,7 +1721,9 @@
             }
           }
         },
-        "tags": ["Cal Unified Calendars"]
+        "tags": [
+          "Cal Unified Calendars"
+        ]
       },
       "post": {
         "operationId": "CalUnifiedCalendarsController_createConnectionEvent",
@@ -1710,7 +1778,9 @@
             }
           }
         },
-        "tags": ["Cal Unified Calendars"]
+        "tags": [
+          "Cal Unified Calendars"
+        ]
       }
     },
     "/v2/calendars/connections/{connectionId}/events/{eventId}": {
@@ -1765,7 +1835,9 @@
             }
           }
         },
-        "tags": ["Cal Unified Calendars"]
+        "tags": [
+          "Cal Unified Calendars"
+        ]
       },
       "patch": {
         "operationId": "CalUnifiedCalendarsController_updateConnectionEvent",
@@ -1828,7 +1900,9 @@
             }
           }
         },
-        "tags": ["Cal Unified Calendars"]
+        "tags": [
+          "Cal Unified Calendars"
+        ]
       },
       "delete": {
         "operationId": "CalUnifiedCalendarsController_deleteConnectionEvent",
@@ -1874,7 +1948,9 @@
             "description": ""
           }
         },
-        "tags": ["Cal Unified Calendars"]
+        "tags": [
+          "Cal Unified Calendars"
+        ]
       }
     },
     "/v2/calendars/connections/{connectionId}/freebusy": {
@@ -1942,7 +2018,9 @@
             }
           }
         },
-        "tags": ["Cal Unified Calendars"]
+        "tags": [
+          "Cal Unified Calendars"
+        ]
       }
     },
     "/v2/calendars/{calendar}/events/{eventUid}": {
@@ -1956,7 +2034,9 @@
             "required": true,
             "in": "path",
             "schema": {
-              "enum": ["google"],
+              "enum": [
+                "google"
+              ],
               "type": "string"
             }
           },
@@ -1991,7 +2071,9 @@
             }
           }
         },
-        "tags": ["Cal Unified Calendars"]
+        "tags": [
+          "Cal Unified Calendars"
+        ]
       },
       "patch": {
         "operationId": "CalUnifiedCalendarsController_updateCalendarEvent",
@@ -2003,7 +2085,9 @@
             "required": true,
             "in": "path",
             "schema": {
-              "enum": ["google"],
+              "enum": [
+                "google"
+              ],
               "type": "string"
             }
           },
@@ -2048,7 +2132,9 @@
             }
           }
         },
-        "tags": ["Cal Unified Calendars"]
+        "tags": [
+          "Cal Unified Calendars"
+        ]
       },
       "delete": {
         "operationId": "CalUnifiedCalendarsController_deleteCalendarEvent",
@@ -2060,7 +2146,11 @@
             "required": true,
             "in": "path",
             "schema": {
-              "enum": ["google", "office365", "apple"],
+              "enum": [
+                "google",
+                "office365",
+                "apple"
+              ],
               "type": "string"
             }
           },
@@ -2088,7 +2178,9 @@
             "description": ""
           }
         },
-        "tags": ["Cal Unified Calendars"]
+        "tags": [
+          "Cal Unified Calendars"
+        ]
       }
     },
     "/v2/calendars/{calendar}/event/{eventUid}": {
@@ -2102,7 +2194,9 @@
             "required": true,
             "in": "path",
             "schema": {
-              "enum": ["google"],
+              "enum": [
+                "google"
+              ],
               "type": "string"
             }
           },
@@ -2137,7 +2231,9 @@
             }
           }
         },
-        "tags": ["Cal Unified Calendars"]
+        "tags": [
+          "Cal Unified Calendars"
+        ]
       },
       "patch": {
         "operationId": "CalUnifiedCalendarsController_updateCalendarEvent",
@@ -2149,7 +2245,9 @@
             "required": true,
             "in": "path",
             "schema": {
-              "enum": ["google"],
+              "enum": [
+                "google"
+              ],
               "type": "string"
             }
           },
@@ -2194,7 +2292,9 @@
             }
           }
         },
-        "tags": ["Cal Unified Calendars"]
+        "tags": [
+          "Cal Unified Calendars"
+        ]
       }
     },
     "/v2/calendars/{calendar}/events": {
@@ -2208,7 +2308,11 @@
             "required": true,
             "in": "path",
             "schema": {
-              "enum": ["google", "office365", "apple"],
+              "enum": [
+                "google",
+                "office365",
+                "apple"
+              ],
               "type": "string"
             }
           },
@@ -2273,7 +2377,9 @@
             }
           }
         },
-        "tags": ["Cal Unified Calendars"]
+        "tags": [
+          "Cal Unified Calendars"
+        ]
       },
       "post": {
         "operationId": "CalUnifiedCalendarsController_createCalendarEvent",
@@ -2285,7 +2391,11 @@
             "required": true,
             "in": "path",
             "schema": {
-              "enum": ["google", "office365", "apple"],
+              "enum": [
+                "google",
+                "office365",
+                "apple"
+              ],
               "type": "string"
             }
           },
@@ -2321,7 +2431,9 @@
             }
           }
         },
-        "tags": ["Cal Unified Calendars"]
+        "tags": [
+          "Cal Unified Calendars"
+        ]
       }
     },
     "/v2/calendars/{calendar}/freebusy": {
@@ -2335,7 +2447,11 @@
             "required": true,
             "in": "path",
             "schema": {
-              "enum": ["google", "office365", "apple"],
+              "enum": [
+                "google",
+                "office365",
+                "apple"
+              ],
               "type": "string"
             }
           },
@@ -2390,7 +2506,9 @@
             }
           }
         },
-        "tags": ["Cal Unified Calendars"]
+        "tags": [
+          "Cal Unified Calendars"
+        ]
       }
     },
     "/v2/calendars/ics-feed/save": {
@@ -2430,7 +2548,9 @@
             }
           }
         },
-        "tags": ["Calendars"]
+        "tags": [
+          "Calendars"
+        ]
       }
     },
     "/v2/calendars/ics-feed/check": {
@@ -2460,7 +2580,9 @@
             }
           }
         },
-        "tags": ["Calendars"]
+        "tags": [
+          "Calendars"
+        ]
       }
     },
     "/v2/calendars/busy-times": {
@@ -2548,7 +2670,9 @@
             }
           }
         },
-        "tags": ["Calendars"]
+        "tags": [
+          "Calendars"
+        ]
       }
     },
     "/v2/calendars": {
@@ -2578,7 +2702,9 @@
             }
           }
         },
-        "tags": ["Calendars"]
+        "tags": [
+          "Calendars"
+        ]
       }
     },
     "/v2/calendars/{calendar}/connect": {
@@ -2600,7 +2726,10 @@
             "required": true,
             "in": "path",
             "schema": {
-              "enum": ["office365", "google"],
+              "enum": [
+                "office365",
+                "google"
+              ],
               "type": "string"
             }
           },
@@ -2634,7 +2763,9 @@
             }
           }
         },
-        "tags": ["Calendars"]
+        "tags": [
+          "Calendars"
+        ]
       }
     },
     "/v2/calendars/{calendar}/save": {
@@ -2663,7 +2794,10 @@
             "required": true,
             "in": "path",
             "schema": {
-              "enum": ["office365", "google"],
+              "enum": [
+                "office365",
+                "google"
+              ],
               "type": "string"
             }
           }
@@ -2673,7 +2807,9 @@
             "description": ""
           }
         },
-        "tags": ["Calendars"]
+        "tags": [
+          "Calendars"
+        ]
       }
     },
     "/v2/calendars/{calendar}/credentials": {
@@ -2686,7 +2822,9 @@
             "required": true,
             "in": "path",
             "schema": {
-              "enum": ["apple"],
+              "enum": [
+                "apple"
+              ],
               "type": "string"
             }
           },
@@ -2715,7 +2853,9 @@
             "description": ""
           }
         },
-        "tags": ["Calendars"]
+        "tags": [
+          "Calendars"
+        ]
       }
     },
     "/v2/calendars/{calendar}/check": {
@@ -2728,7 +2868,11 @@
             "required": true,
             "in": "path",
             "schema": {
-              "enum": ["apple", "google", "office365"],
+              "enum": [
+                "apple",
+                "google",
+                "office365"
+              ],
               "type": "string"
             }
           },
@@ -2754,7 +2898,9 @@
             }
           }
         },
-        "tags": ["Calendars"]
+        "tags": [
+          "Calendars"
+        ]
       }
     },
     "/v2/calendars/{calendar}/disconnect": {
@@ -2767,7 +2913,11 @@
             "required": true,
             "in": "path",
             "schema": {
-              "enum": ["apple", "google", "office365"],
+              "enum": [
+                "apple",
+                "google",
+                "office365"
+              ],
               "type": "string"
             }
           },
@@ -2803,7 +2953,9 @@
             }
           }
         },
-        "tags": ["Calendars"]
+        "tags": [
+          "Calendars"
+        ]
       }
     },
     "/v2/conferencing/{app}/connect": {
@@ -2817,7 +2969,9 @@
             "in": "path",
             "description": "Conferencing application type",
             "schema": {
-              "enum": ["google-meet"],
+              "enum": [
+                "google-meet"
+              ],
               "type": "string"
             }
           },
@@ -2843,7 +2997,9 @@
             }
           }
         },
-        "tags": ["Conferencing"]
+        "tags": [
+          "Conferencing"
+        ]
       }
     },
     "/v2/conferencing/{app}/oauth/auth-url": {
@@ -2866,7 +3022,10 @@
             "in": "path",
             "description": "Conferencing application type",
             "schema": {
-              "enum": ["zoom", "msteams"],
+              "enum": [
+                "zoom",
+                "msteams"
+              ],
               "type": "string"
             }
           },
@@ -2899,7 +3058,9 @@
             }
           }
         },
-        "tags": ["Conferencing"]
+        "tags": [
+          "Conferencing"
+        ]
       }
     },
     "/v2/conferencing/{app}/oauth/callback": {
@@ -2921,7 +3082,10 @@
             "in": "path",
             "description": "Conferencing application type",
             "schema": {
-              "enum": ["zoom", "msteams"],
+              "enum": [
+                "zoom",
+                "msteams"
+              ],
               "type": "string"
             }
           },
@@ -2939,7 +3103,9 @@
             "description": ""
           }
         },
-        "tags": ["Conferencing"]
+        "tags": [
+          "Conferencing"
+        ]
       }
     },
     "/v2/conferencing": {
@@ -2969,7 +3135,9 @@
             }
           }
         },
-        "tags": ["Conferencing"]
+        "tags": [
+          "Conferencing"
+        ]
       }
     },
     "/v2/conferencing/{app}/default": {
@@ -2983,7 +3151,12 @@
             "in": "path",
             "description": "Conferencing application type",
             "schema": {
-              "enum": ["google-meet", "zoom", "msteams", "daily-video"],
+              "enum": [
+                "google-meet",
+                "zoom",
+                "msteams",
+                "daily-video"
+              ],
               "type": "string"
             }
           },
@@ -3009,7 +3182,9 @@
             }
           }
         },
-        "tags": ["Conferencing"]
+        "tags": [
+          "Conferencing"
+        ]
       }
     },
     "/v2/conferencing/default": {
@@ -3039,7 +3214,9 @@
             }
           }
         },
-        "tags": ["Conferencing"]
+        "tags": [
+          "Conferencing"
+        ]
       }
     },
     "/v2/conferencing/{app}/disconnect": {
@@ -3053,7 +3230,11 @@
             "in": "path",
             "description": "Conferencing application type",
             "schema": {
-              "enum": ["google-meet", "zoom", "msteams"],
+              "enum": [
+                "google-meet",
+                "zoom",
+                "msteams"
+              ],
               "type": "string"
             }
           },
@@ -3079,7 +3260,9 @@
             }
           }
         },
-        "tags": ["Conferencing"]
+        "tags": [
+          "Conferencing"
+        ]
       }
     },
     "/v2/oauth-clients/{clientId}/users": {
@@ -3151,7 +3334,9 @@
             }
           }
         },
-        "tags": ["Deprecated: Platform / Managed Users"]
+        "tags": [
+          "Deprecated: Platform / Managed Users"
+        ]
       },
       "post": {
         "operationId": "OAuthClientUsersController_createUser",
@@ -3198,7 +3383,9 @@
             }
           }
         },
-        "tags": ["Deprecated: Platform / Managed Users"]
+        "tags": [
+          "Deprecated: Platform / Managed Users"
+        ]
       }
     },
     "/v2/oauth-clients/{clientId}/users/{userId}": {
@@ -3245,7 +3432,9 @@
             }
           }
         },
-        "tags": ["Deprecated: Platform / Managed Users"]
+        "tags": [
+          "Deprecated: Platform / Managed Users"
+        ]
       },
       "patch": {
         "operationId": "OAuthClientUsersController_updateUser",
@@ -3300,7 +3489,9 @@
             }
           }
         },
-        "tags": ["Deprecated: Platform / Managed Users"]
+        "tags": [
+          "Deprecated: Platform / Managed Users"
+        ]
       },
       "delete": {
         "operationId": "OAuthClientUsersController_deleteUser",
@@ -3345,7 +3536,9 @@
             }
           }
         },
-        "tags": ["Deprecated: Platform / Managed Users"]
+        "tags": [
+          "Deprecated: Platform / Managed Users"
+        ]
       }
     },
     "/v2/oauth-clients/{clientId}/users/{userId}/force-refresh": {
@@ -3392,7 +3585,9 @@
             }
           }
         },
-        "tags": ["Deprecated: Platform / Managed Users"]
+        "tags": [
+          "Deprecated: Platform / Managed Users"
+        ]
       }
     },
     "/v2/oauth/{clientId}/refresh": {
@@ -3441,7 +3636,9 @@
             }
           }
         },
-        "tags": ["Deprecated: Platform / Managed Users"]
+        "tags": [
+          "Deprecated: Platform / Managed Users"
+        ]
       }
     },
     "/v2/oauth-clients/{clientId}/webhooks": {
@@ -3490,7 +3687,9 @@
             }
           }
         },
-        "tags": ["Deprecated: Platform / Webhooks"]
+        "tags": [
+          "Deprecated: Platform / Webhooks"
+        ]
       },
       "get": {
         "operationId": "OAuthClientWebhooksController_getOAuthClientWebhooks",
@@ -3552,7 +3751,9 @@
             }
           }
         },
-        "tags": ["Deprecated: Platform / Webhooks"]
+        "tags": [
+          "Deprecated: Platform / Webhooks"
+        ]
       },
       "delete": {
         "operationId": "OAuthClientWebhooksController_deleteAllOAuthClientWebhooks",
@@ -3589,7 +3790,9 @@
             }
           }
         },
-        "tags": ["Deprecated: Platform / Webhooks"]
+        "tags": [
+          "Deprecated: Platform / Webhooks"
+        ]
       }
     },
     "/v2/oauth-clients/{clientId}/webhooks/{webhookId}": {
@@ -3646,7 +3849,9 @@
             }
           }
         },
-        "tags": ["Deprecated: Platform / Webhooks"]
+        "tags": [
+          "Deprecated: Platform / Webhooks"
+        ]
       },
       "get": {
         "operationId": "OAuthClientWebhooksController_getOAuthClientWebhook",
@@ -3691,7 +3896,9 @@
             }
           }
         },
-        "tags": ["Deprecated: Platform / Webhooks"]
+        "tags": [
+          "Deprecated: Platform / Webhooks"
+        ]
       },
       "delete": {
         "operationId": "OAuthClientWebhooksController_deleteOAuthClientWebhook",
@@ -3736,7 +3943,9 @@
             }
           }
         },
-        "tags": ["Deprecated: Platform / Webhooks"]
+        "tags": [
+          "Deprecated: Platform / Webhooks"
+        ]
       }
     },
     "/v2/oauth-clients": {
@@ -3777,7 +3986,9 @@
             }
           }
         },
-        "tags": ["Deprecated: Platform OAuth Clients"]
+        "tags": [
+          "Deprecated: Platform OAuth Clients"
+        ]
       },
       "get": {
         "operationId": "OAuthClientsController_getOAuthClients",
@@ -3806,7 +4017,9 @@
             }
           }
         },
-        "tags": ["Deprecated: Platform OAuth Clients"]
+        "tags": [
+          "Deprecated: Platform OAuth Clients"
+        ]
       }
     },
     "/v2/oauth-clients/{clientId}": {
@@ -3845,7 +4058,9 @@
             }
           }
         },
-        "tags": ["Deprecated: Platform OAuth Clients"]
+        "tags": [
+          "Deprecated: Platform OAuth Clients"
+        ]
       },
       "patch": {
         "operationId": "OAuthClientsController_updateOAuthClient",
@@ -3892,7 +4107,9 @@
             }
           }
         },
-        "tags": ["Deprecated: Platform OAuth Clients"]
+        "tags": [
+          "Deprecated: Platform OAuth Clients"
+        ]
       },
       "delete": {
         "operationId": "OAuthClientsController_deleteOAuthClient",
@@ -3929,7 +4146,9 @@
             }
           }
         },
-        "tags": ["Deprecated: Platform OAuth Clients"]
+        "tags": [
+          "Deprecated: Platform OAuth Clients"
+        ]
       }
     },
     "/v2/destination-calendars": {
@@ -3969,7 +4188,9 @@
             }
           }
         },
-        "tags": ["Destination Calendars"]
+        "tags": [
+          "Destination Calendars"
+        ]
       }
     },
     "/v2/event-types": {
@@ -4020,7 +4241,9 @@
             }
           }
         },
-        "tags": ["Event Types"]
+        "tags": [
+          "Event Types"
+        ]
       },
       "get": {
         "operationId": "EventTypesController_2024_06_14_getEventTypes",
@@ -4088,7 +4311,10 @@
             "in": "query",
             "description": "Sort event types by creation date. When not provided, no explicit ordering is applied.",
             "schema": {
-              "enum": ["asc", "desc"],
+              "enum": [
+                "asc",
+                "desc"
+              ],
               "type": "string"
             }
           },
@@ -4132,7 +4358,9 @@
             }
           }
         },
-        "tags": ["Event Types"]
+        "tags": [
+          "Event Types"
+        ]
       }
     },
     "/v2/event-types/{eventTypeId}": {
@@ -4181,7 +4409,9 @@
             }
           }
         },
-        "tags": ["Event Types"]
+        "tags": [
+          "Event Types"
+        ]
       },
       "patch": {
         "operationId": "EventTypesController_2024_06_14_updateEventType",
@@ -4238,7 +4468,9 @@
             }
           }
         },
-        "tags": ["Event Types"]
+        "tags": [
+          "Event Types"
+        ]
       },
       "delete": {
         "operationId": "EventTypesController_2024_06_14_deleteEventType",
@@ -4285,7 +4517,9 @@
             }
           }
         },
-        "tags": ["Event Types"]
+        "tags": [
+          "Event Types"
+        ]
       }
     },
     "/v2/event-types/{eventTypeId}/webhooks": {
@@ -4333,7 +4567,9 @@
             }
           }
         },
-        "tags": ["Event Types / Webhooks"]
+        "tags": [
+          "Event Types / Webhooks"
+        ]
       },
       "get": {
         "operationId": "EventTypeWebhooksController_getEventTypeWebhooks",
@@ -4394,7 +4630,9 @@
             }
           }
         },
-        "tags": ["Event Types / Webhooks"]
+        "tags": [
+          "Event Types / Webhooks"
+        ]
       },
       "delete": {
         "operationId": "EventTypeWebhooksController_deleteAllEventTypeWebhooks",
@@ -4430,7 +4668,9 @@
             }
           }
         },
-        "tags": ["Event Types / Webhooks"]
+        "tags": [
+          "Event Types / Webhooks"
+        ]
       }
     },
     "/v2/event-types/{eventTypeId}/webhooks/{webhookId}": {
@@ -4486,7 +4726,9 @@
             }
           }
         },
-        "tags": ["Event Types / Webhooks"]
+        "tags": [
+          "Event Types / Webhooks"
+        ]
       },
       "get": {
         "operationId": "EventTypeWebhooksController_getEventTypeWebhook",
@@ -4530,7 +4772,9 @@
             }
           }
         },
-        "tags": ["Event Types / Webhooks"]
+        "tags": [
+          "Event Types / Webhooks"
+        ]
       },
       "delete": {
         "operationId": "EventTypeWebhooksController_deleteEventTypeWebhook",
@@ -4574,7 +4818,9 @@
             }
           }
         },
-        "tags": ["Event Types / Webhooks"]
+        "tags": [
+          "Event Types / Webhooks"
+        ]
       }
     },
     "/v2/event-types/{eventTypeId}/private-links": {
@@ -4622,7 +4868,9 @@
             }
           }
         },
-        "tags": ["Event Types Private Links"]
+        "tags": [
+          "Event Types Private Links"
+        ]
       },
       "get": {
         "operationId": "EventTypesPrivateLinksController_getPrivateLinks",
@@ -4658,7 +4906,9 @@
             }
           }
         },
-        "tags": ["Event Types Private Links"]
+        "tags": [
+          "Event Types Private Links"
+        ]
       }
     },
     "/v2/event-types/{eventTypeId}/private-links/{linkId}": {
@@ -4714,7 +4964,9 @@
             }
           }
         },
-        "tags": ["Event Types Private Links"]
+        "tags": [
+          "Event Types Private Links"
+        ]
       },
       "delete": {
         "operationId": "EventTypesPrivateLinksController_deletePrivateLink",
@@ -4758,7 +5010,9 @@
             }
           }
         },
-        "tags": ["Event Types Private Links"]
+        "tags": [
+          "Event Types Private Links"
+        ]
       }
     },
     "/v2/me": {
@@ -4788,7 +5042,9 @@
             }
           }
         },
-        "tags": ["Me"]
+        "tags": [
+          "Me"
+        ]
       },
       "patch": {
         "operationId": "MeController_updateMe",
@@ -4827,7 +5083,9 @@
             }
           }
         },
-        "tags": ["Me"]
+        "tags": [
+          "Me"
+        ]
       }
     },
     "/v2/auth/oauth2/clients/{clientId}": {
@@ -4857,7 +5115,9 @@
             }
           }
         },
-        "tags": ["OAuth2"]
+        "tags": [
+          "OAuth2"
+        ]
       }
     },
     "/v2/auth/oauth2/token": {
@@ -4902,7 +5162,9 @@
             }
           }
         },
-        "tags": ["OAuth2"]
+        "tags": [
+          "OAuth2"
+        ]
       }
     },
     "/v2/schedules": {
@@ -4953,7 +5215,9 @@
             }
           }
         },
-        "tags": ["Schedules"]
+        "tags": [
+          "Schedules"
+        ]
       },
       "get": {
         "operationId": "SchedulesController_2024_06_11_getSchedules",
@@ -4992,7 +5256,9 @@
             }
           }
         },
-        "tags": ["Schedules"]
+        "tags": [
+          "Schedules"
+        ]
       }
     },
     "/v2/schedules/default": {
@@ -5033,7 +5299,9 @@
             }
           }
         },
-        "tags": ["Schedules"]
+        "tags": [
+          "Schedules"
+        ]
       }
     },
     "/v2/schedules/{scheduleId}": {
@@ -5082,7 +5350,9 @@
             }
           }
         },
-        "tags": ["Schedules"]
+        "tags": [
+          "Schedules"
+        ]
       },
       "patch": {
         "operationId": "SchedulesController_2024_06_11_updateSchedule",
@@ -5139,7 +5409,9 @@
             }
           }
         },
-        "tags": ["Schedules"]
+        "tags": [
+          "Schedules"
+        ]
       },
       "delete": {
         "operationId": "SchedulesController_2024_06_11_deleteSchedule",
@@ -5186,7 +5458,9 @@
             }
           }
         },
-        "tags": ["Schedules"]
+        "tags": [
+          "Schedules"
+        ]
       }
     },
     "/v2/selected-calendars": {
@@ -5226,7 +5500,9 @@
             }
           }
         },
-        "tags": ["Selected Calendars"]
+        "tags": [
+          "Selected Calendars"
+        ]
       },
       "delete": {
         "operationId": "SelectedCalendarsController_deleteSelectedCalendar",
@@ -5286,7 +5562,9 @@
             }
           }
         },
-        "tags": ["Selected Calendars"]
+        "tags": [
+          "Selected Calendars"
+        ]
       }
     },
     "/v2/slots": {
@@ -5513,7 +5791,9 @@
             }
           }
         },
-        "tags": ["Slots"]
+        "tags": [
+          "Slots"
+        ]
       }
     },
     "/v2/slots/reservations": {
@@ -5573,7 +5853,9 @@
             }
           }
         },
-        "tags": ["Slots"]
+        "tags": [
+          "Slots"
+        ]
       }
     },
     "/v2/slots/reservations/{uid}": {
@@ -5613,7 +5895,9 @@
             }
           }
         },
-        "tags": ["Slots"]
+        "tags": [
+          "Slots"
+        ]
       },
       "patch": {
         "operationId": "SlotsController_2024_09_04_updateReservedSlot",
@@ -5661,7 +5945,9 @@
             }
           }
         },
-        "tags": ["Slots"]
+        "tags": [
+          "Slots"
+        ]
       },
       "delete": {
         "operationId": "SlotsController_2024_09_04_deleteReservedSlot",
@@ -5702,7 +5988,9 @@
             }
           }
         },
-        "tags": ["Slots"]
+        "tags": [
+          "Slots"
+        ]
       }
     },
     "/v2/stripe/connect": {
@@ -5732,7 +6020,9 @@
             }
           }
         },
-        "tags": ["Stripe"]
+        "tags": [
+          "Stripe"
+        ]
       }
     },
     "/v2/stripe/save": {
@@ -5769,7 +6059,9 @@
             }
           }
         },
-        "tags": ["Stripe"]
+        "tags": [
+          "Stripe"
+        ]
       }
     },
     "/v2/stripe/check": {
@@ -5799,7 +6091,9 @@
             }
           }
         },
-        "tags": ["Stripe"]
+        "tags": [
+          "Stripe"
+        ]
       }
     },
     "/v2/verified-resources/emails/verification-code/request": {
@@ -5840,7 +6134,9 @@
             }
           }
         },
-        "tags": ["Verified Resources"]
+        "tags": [
+          "Verified Resources"
+        ]
       }
     },
     "/v2/verified-resources/phones/verification-code/request": {
@@ -5881,7 +6177,9 @@
             }
           }
         },
-        "tags": ["Verified Resources"]
+        "tags": [
+          "Verified Resources"
+        ]
       }
     },
     "/v2/verified-resources/emails/verification-code/verify": {
@@ -5922,7 +6220,9 @@
             }
           }
         },
-        "tags": ["Verified Resources"]
+        "tags": [
+          "Verified Resources"
+        ]
       }
     },
     "/v2/verified-resources/phones/verification-code/verify": {
@@ -5963,7 +6263,9 @@
             }
           }
         },
-        "tags": ["Verified Resources"]
+        "tags": [
+          "Verified Resources"
+        ]
       }
     },
     "/v2/verified-resources/emails": {
@@ -6018,7 +6320,9 @@
             }
           }
         },
-        "tags": ["Verified Resources"]
+        "tags": [
+          "Verified Resources"
+        ]
       }
     },
     "/v2/verified-resources/phones": {
@@ -6073,7 +6377,9 @@
             }
           }
         },
-        "tags": ["Verified Resources"]
+        "tags": [
+          "Verified Resources"
+        ]
       }
     },
     "/v2/verified-resources/emails/{id}": {
@@ -6111,7 +6417,9 @@
             }
           }
         },
-        "tags": ["Verified Resources"]
+        "tags": [
+          "Verified Resources"
+        ]
       }
     },
     "/v2/verified-resources/phones/{id}": {
@@ -6149,7 +6457,9 @@
             }
           }
         },
-        "tags": ["Verified Resources"]
+        "tags": [
+          "Verified Resources"
+        ]
       }
     },
     "/v2/webhooks": {
@@ -6189,7 +6499,9 @@
             }
           }
         },
-        "tags": ["Webhooks"]
+        "tags": [
+          "Webhooks"
+        ]
       },
       "get": {
         "operationId": "WebhooksController_getWebhooks",
@@ -6243,7 +6555,9 @@
             }
           }
         },
-        "tags": ["Webhooks"]
+        "tags": [
+          "Webhooks"
+        ]
       }
     },
     "/v2/webhooks/{webhookId}": {
@@ -6291,7 +6605,9 @@
             }
           }
         },
-        "tags": ["Webhooks"]
+        "tags": [
+          "Webhooks"
+        ]
       },
       "get": {
         "operationId": "WebhooksController_getWebhook",
@@ -6327,7 +6643,9 @@
             }
           }
         },
-        "tags": ["Webhooks"]
+        "tags": [
+          "Webhooks"
+        ]
       },
       "delete": {
         "operationId": "WebhooksController_deleteWebhook",
@@ -6363,7 +6681,9 @@
             }
           }
         },
-        "tags": ["Webhooks"]
+        "tags": [
+          "Webhooks"
+        ]
       }
     }
   },
@@ -6387,7 +6707,9 @@
           },
           "redirect_uris": {
             "description": "The redirect URIs for the OAuth client",
-            "example": ["https://example.com/callback"],
+            "example": [
+              "https://example.com/callback"
+            ],
             "type": "array",
             "items": {
               "type": "string"
@@ -6412,10 +6734,19 @@
             "type": "string",
             "description": "The type of OAuth client (CONFIDENTIAL or PUBLIC)",
             "example": "CONFIDENTIAL",
-            "enum": ["CONFIDENTIAL", "PUBLIC"]
+            "enum": [
+              "CONFIDENTIAL",
+              "PUBLIC"
+            ]
           }
         },
-        "required": ["client_id", "redirect_uris", "name", "is_trusted", "client_type"]
+        "required": [
+          "client_id",
+          "redirect_uris",
+          "name",
+          "is_trusted",
+          "client_type"
+        ]
       },
       "OAuth2ClientResponseDto": {
         "type": "object",
@@ -6423,13 +6754,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/OAuth2ClientDto"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "OAuth2ExchangeConfidentialInput": {
         "type": "object",
@@ -6443,7 +6780,9 @@
             "type": "string",
             "description": "The grant type — must be 'authorization_code'",
             "example": "authorization_code",
-            "enum": ["authorization_code"]
+            "enum": [
+              "authorization_code"
+            ]
           },
           "code": {
             "type": "string",
@@ -6460,7 +6799,13 @@
             "description": "The client secret for confidential clients"
           }
         },
-        "required": ["client_id", "grant_type", "code", "redirect_uri", "client_secret"]
+        "required": [
+          "client_id",
+          "grant_type",
+          "code",
+          "redirect_uri",
+          "client_secret"
+        ]
       },
       "OAuth2ExchangePublicInput": {
         "type": "object",
@@ -6474,7 +6819,9 @@
             "type": "string",
             "description": "The grant type — must be 'authorization_code'",
             "example": "authorization_code",
-            "enum": ["authorization_code"]
+            "enum": [
+              "authorization_code"
+            ]
           },
           "code": {
             "type": "string",
@@ -6491,7 +6838,13 @@
             "description": "PKCE code verifier (required for public clients that used code_challenge)"
           }
         },
-        "required": ["client_id", "grant_type", "code", "redirect_uri", "code_verifier"]
+        "required": [
+          "client_id",
+          "grant_type",
+          "code",
+          "redirect_uri",
+          "code_verifier"
+        ]
       },
       "OAuth2RefreshConfidentialInput": {
         "type": "object",
@@ -6505,7 +6858,9 @@
             "type": "string",
             "description": "The grant type — must be 'refresh_token'",
             "example": "refresh_token",
-            "enum": ["refresh_token"]
+            "enum": [
+              "refresh_token"
+            ]
           },
           "refresh_token": {
             "type": "string",
@@ -6517,7 +6872,12 @@
             "description": "The client secret for confidential clients"
           }
         },
-        "required": ["client_id", "grant_type", "refresh_token", "client_secret"]
+        "required": [
+          "client_id",
+          "grant_type",
+          "refresh_token",
+          "client_secret"
+        ]
       },
       "OAuth2RefreshPublicInput": {
         "type": "object",
@@ -6531,7 +6891,9 @@
             "type": "string",
             "description": "The grant type — must be 'refresh_token'",
             "example": "refresh_token",
-            "enum": ["refresh_token"]
+            "enum": [
+              "refresh_token"
+            ]
           },
           "refresh_token": {
             "type": "string",
@@ -6539,7 +6901,11 @@
             "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9..."
           }
         },
-        "required": ["client_id", "grant_type", "refresh_token"]
+        "required": [
+          "client_id",
+          "grant_type",
+          "refresh_token"
+        ]
       },
       "OAuth2TokensDto": {
         "type": "object",
@@ -6565,7 +6931,12 @@
             "example": 1800
           }
         },
-        "required": ["access_token", "token_type", "refresh_token", "expires_in"]
+        "required": [
+          "access_token",
+          "token_type",
+          "refresh_token",
+          "expires_in"
+        ]
       },
       "ManagedUserOutput": {
         "type": "object",
@@ -6696,7 +7067,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "type": "array",
@@ -6705,7 +7079,10 @@
             }
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "CreateManagedUserInput": {
         "type": "object",
@@ -6721,14 +7098,25 @@
           },
           "timeFormat": {
             "type": "number",
-            "enum": [12, 24],
+            "enum": [
+              12,
+              24
+            ],
             "example": 12,
             "description": "Must be a number 12 or 24"
           },
           "weekStart": {
             "type": "string",
             "example": "Monday",
-            "enum": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+            "enum": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ]
           },
           "timeZone": {
             "type": "string",
@@ -6802,7 +7190,10 @@
             }
           }
         },
-        "required": ["email", "name"]
+        "required": [
+          "email",
+          "name"
+        ]
       },
       "CreateManagedUserData": {
         "type": "object",
@@ -6825,7 +7216,13 @@
             "type": "number"
           }
         },
-        "required": ["accessToken", "refreshToken", "user", "accessTokenExpiresAt", "refreshTokenExpiresAt"]
+        "required": [
+          "accessToken",
+          "refreshToken",
+          "user",
+          "accessTokenExpiresAt",
+          "refreshTokenExpiresAt"
+        ]
       },
       "CreateManagedUserOutput": {
         "type": "object",
@@ -6833,7 +7230,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/CreateManagedUserData"
@@ -6842,7 +7242,10 @@
             "type": "object"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "GetManagedUserOutput": {
         "type": "object",
@@ -6850,13 +7253,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/ManagedUserOutput"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "UpdateManagedUserInput": {
         "type": "object",
@@ -6869,7 +7278,10 @@
           },
           "timeFormat": {
             "type": "number",
-            "enum": [12, 24],
+            "enum": [
+              12,
+              24
+            ],
             "example": 12,
             "description": "Must be 12 or 24"
           },
@@ -6878,7 +7290,15 @@
           },
           "weekStart": {
             "type": "string",
-            "enum": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"],
+            "enum": [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday"
+            ],
             "example": "Monday"
           },
           "timeZone": {
@@ -6970,7 +7390,12 @@
             "type": "number"
           }
         },
-        "required": ["accessToken", "refreshToken", "accessTokenExpiresAt", "refreshTokenExpiresAt"]
+        "required": [
+          "accessToken",
+          "refreshToken",
+          "accessTokenExpiresAt",
+          "refreshTokenExpiresAt"
+        ]
       },
       "KeysResponseDto": {
         "type": "object",
@@ -6978,13 +7403,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/KeysDto"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "CreateOAuthClientInput": {
         "type": "object",
@@ -7044,7 +7475,11 @@
             "description": "If true and if managed user has calendar connected, calendar events will be created. Disable it if you manually create calendar events. Default to true."
           }
         },
-        "required": ["name", "redirectUris", "permissions"]
+        "required": [
+          "name",
+          "redirectUris",
+          "permissions"
+        ]
       },
       "CreateOAuthClientOutput": {
         "type": "object",
@@ -7058,14 +7493,20 @@
             "example": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJuYW1lIjoib2F1dGgtY2xpZW50Iiwi"
           }
         },
-        "required": ["clientId", "clientSecret"]
+        "required": [
+          "clientId",
+          "clientSecret"
+        ]
       },
       "CreateOAuthClientResponseDto": {
         "type": "object",
         "properties": {
           "status": {
             "type": "string",
-            "enum": ["success", "error"],
+            "enum": [
+              "success",
+              "error"
+            ],
             "example": "success"
           },
           "data": {
@@ -7080,7 +7521,10 @@
             ]
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "PlatformOAuthClientDto": {
         "type": "object",
@@ -7115,14 +7559,19 @@
                 "PROFILE_WRITE"
               ]
             },
-            "example": ["BOOKING_READ", "BOOKING_WRITE"]
+            "example": [
+              "BOOKING_READ",
+              "BOOKING_WRITE"
+            ]
           },
           "logo": {
             "type": "object",
             "example": "https://example.com/logo.png"
           },
           "redirectUris": {
-            "example": ["https://example.com/callback"],
+            "example": [
+              "https://example.com/callback"
+            ],
             "type": "array",
             "items": {
               "type": "string"
@@ -7183,7 +7632,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "type": "array",
@@ -7192,7 +7644,10 @@
             }
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "GetOAuthClientResponseDto": {
         "type": "object",
@@ -7200,13 +7655,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/PlatformOAuthClientDto"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "UpdateOAuthClientInput": {
         "type": "object",
@@ -7253,7 +7714,9 @@
             "description": "Managed user's refresh token."
           }
         },
-        "required": ["refreshToken"]
+        "required": [
+          "refreshToken"
+        ]
       },
       "RefreshApiKeyInput": {
         "type": "object",
@@ -7279,7 +7742,9 @@
             "type": "string"
           }
         },
-        "required": ["apiKey"]
+        "required": [
+          "apiKey"
+        ]
       },
       "RefreshApiKeyOutput": {
         "type": "object",
@@ -7287,31 +7752,48 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/ApiKeyOutput"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "BookerLayouts_2024_06_14": {
         "type": "object",
         "properties": {
           "defaultLayout": {
             "type": "string",
-            "enum": ["month", "week", "column"]
+            "enum": [
+              "month",
+              "week",
+              "column"
+            ]
           },
           "enabledLayouts": {
             "type": "array",
             "description": "Array of valid layouts - month, week or column",
             "items": {
               "type": "string",
-              "enum": ["month", "week", "column"]
+              "enum": [
+                "month",
+                "week",
+                "column"
+              ]
             }
           }
         },
-        "required": ["defaultLayout", "enabledLayouts"]
+        "required": [
+          "defaultLayout",
+          "enabledLayouts"
+        ]
       },
       "EventTypeColor_2024_06_14": {
         "type": "object",
@@ -7327,7 +7809,10 @@
             "example": "#fafafa"
           }
         },
-        "required": ["lightThemeHex", "darkThemeHex"]
+        "required": [
+          "lightThemeHex",
+          "darkThemeHex"
+        ]
       },
       "DestinationCalendar_2024_06_14": {
         "type": "object",
@@ -7341,7 +7826,10 @@
             "description": "The external ID of the destination calendar. Refer to the /api/v2/calendars endpoint to retrieve the external IDs of your connected calendars."
           }
         },
-        "required": ["integration", "externalId"]
+        "required": [
+          "integration",
+          "externalId"
+        ]
       },
       "InputAddressLocation_2024_06_14": {
         "type": "object",
@@ -7359,7 +7847,11 @@
             "type": "boolean"
           }
         },
-        "required": ["type", "address", "public"]
+        "required": [
+          "type",
+          "address",
+          "public"
+        ]
       },
       "InputLinkLocation_2024_06_14": {
         "type": "object",
@@ -7377,7 +7869,11 @@
             "type": "boolean"
           }
         },
-        "required": ["type", "link", "public"]
+        "required": [
+          "type",
+          "link",
+          "public"
+        ]
       },
       "InputIntegrationLocation_2024_06_14": {
         "type": "object",
@@ -7423,7 +7919,10 @@
             ]
           }
         },
-        "required": ["type", "integration"]
+        "required": [
+          "type",
+          "integration"
+        ]
       },
       "InputPhoneLocation_2024_06_14": {
         "type": "object",
@@ -7441,7 +7940,11 @@
             "type": "boolean"
           }
         },
-        "required": ["type", "phone", "public"]
+        "required": [
+          "type",
+          "phone",
+          "public"
+        ]
       },
       "PhoneFieldInput_2024_06_14": {
         "type": "object",
@@ -7474,7 +7977,14 @@
             "description": "If true show under event type settings but don't show this booking field in the Booker. If false show in both."
           }
         },
-        "required": ["type", "slug", "label", "required", "placeholder", "hidden"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "placeholder",
+          "hidden"
+        ]
       },
       "AddressFieldInput_2024_06_14": {
         "type": "object",
@@ -7509,7 +8019,14 @@
             "description": "If true show under event type settings but don't show this booking field in the Booker. If false show in both."
           }
         },
-        "required": ["type", "slug", "label", "required", "placeholder", "hidden"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "placeholder",
+          "hidden"
+        ]
       },
       "TextFieldInput_2024_06_14": {
         "type": "object",
@@ -7544,7 +8061,14 @@
             "description": "If true show under event type settings but don't show this booking field in the Booker. If false show in both."
           }
         },
-        "required": ["type", "slug", "label", "required", "placeholder", "hidden"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "placeholder",
+          "hidden"
+        ]
       },
       "NumberFieldInput_2024_06_14": {
         "type": "object",
@@ -7579,7 +8103,14 @@
             "description": "If true show under event type settings but don't show this booking field in the Booker. If false show in both."
           }
         },
-        "required": ["type", "slug", "label", "required", "placeholder", "hidden"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "placeholder",
+          "hidden"
+        ]
       },
       "TextAreaFieldInput_2024_06_14": {
         "type": "object",
@@ -7614,7 +8145,14 @@
             "description": "If true show under event type settings but don't show this booking field in the Booker. If false show in both."
           }
         },
-        "required": ["type", "slug", "label", "required", "placeholder", "hidden"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "placeholder",
+          "hidden"
+        ]
       },
       "SelectFieldInput_2024_06_14": {
         "type": "object",
@@ -7641,7 +8179,10 @@
             "example": "Select..."
           },
           "options": {
-            "example": ["Option 1", "Option 2"],
+            "example": [
+              "Option 1",
+              "Option 2"
+            ],
             "type": "array",
             "items": {
               "type": "string"
@@ -7656,7 +8197,15 @@
             "description": "If true show under event type settings but don't show this booking field in the Booker. If false show in both."
           }
         },
-        "required": ["type", "slug", "label", "required", "placeholder", "options", "hidden"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "placeholder",
+          "options",
+          "hidden"
+        ]
       },
       "MultiSelectFieldInput_2024_06_14": {
         "type": "object",
@@ -7679,7 +8228,10 @@
             "type": "boolean"
           },
           "options": {
-            "example": ["Option 1", "Option 2"],
+            "example": [
+              "Option 1",
+              "Option 2"
+            ],
             "type": "array",
             "items": {
               "type": "string"
@@ -7694,7 +8246,14 @@
             "description": "If true show under event type settings but don't show this booking field in the Booker. If false show in both."
           }
         },
-        "required": ["type", "slug", "label", "required", "options", "hidden"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "options",
+          "hidden"
+        ]
       },
       "MultiEmailFieldInput_2024_06_14": {
         "type": "object",
@@ -7729,7 +8288,14 @@
             "description": "If true show under event type settings but don't show this booking field in the Booker. If false show in both."
           }
         },
-        "required": ["type", "slug", "label", "required", "placeholder", "hidden"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "placeholder",
+          "hidden"
+        ]
       },
       "CheckboxGroupFieldInput_2024_06_14": {
         "type": "object",
@@ -7752,7 +8318,10 @@
             "type": "boolean"
           },
           "options": {
-            "example": ["Checkbox 1", "Checkbox 2"],
+            "example": [
+              "Checkbox 1",
+              "Checkbox 2"
+            ],
             "type": "array",
             "items": {
               "type": "string"
@@ -7767,7 +8336,14 @@
             "description": "If true show under event type settings but don't show this booking field in the Booker. If false show in both."
           }
         },
-        "required": ["type", "slug", "label", "required", "options", "hidden"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "options",
+          "hidden"
+        ]
       },
       "RadioGroupFieldInput_2024_06_14": {
         "type": "object",
@@ -7790,7 +8366,10 @@
             "type": "boolean"
           },
           "options": {
-            "example": ["Radio 1", "Radio 2"],
+            "example": [
+              "Radio 1",
+              "Radio 2"
+            ],
             "type": "array",
             "items": {
               "type": "string"
@@ -7805,7 +8384,14 @@
             "description": "If true show under event type settings but don't show this booking field in the Booker. If false show in both."
           }
         },
-        "required": ["type", "slug", "label", "required", "options", "hidden"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "options",
+          "hidden"
+        ]
       },
       "BooleanFieldInput_2024_06_14": {
         "type": "object",
@@ -7836,7 +8422,13 @@
             "description": "If true show under event type settings but don't show this booking field in the Booker. If false show in both."
           }
         },
-        "required": ["type", "slug", "label", "required", "hidden"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "hidden"
+        ]
       },
       "UrlFieldInput_2024_06_14": {
         "type": "object",
@@ -7871,14 +8463,25 @@
             "description": "If true show under event type settings but don't show this booking field in the Booker. If false show in both."
           }
         },
-        "required": ["type", "slug", "label", "required", "placeholder", "hidden"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "placeholder",
+          "hidden"
+        ]
       },
       "BusinessDaysWindow_2024_06_14": {
         "type": "object",
         "properties": {
           "type": {
             "type": "string",
-            "enum": ["businessDays", "calendarDays", "range"],
+            "enum": [
+              "businessDays",
+              "calendarDays",
+              "range"
+            ],
             "description": "Whether the window should be business days, calendar days or a range of dates"
           },
           "value": {
@@ -7892,14 +8495,21 @@
             "description": "\n      Determines the behavior of the booking window:\n      - If **true**, the window is rolling. This means the number of available days will always be equal the specified 'value' \n        and adjust dynamically as bookings are made. For example, if 'value' is 3 and availability is only on Mondays, \n        a booker attempting to schedule on November 10 will see slots on November 11, 18, and 25. As one of these days \n        becomes fully booked, a new day (e.g., December 2) will open up to ensure 3 available days are always visible.\n      - If **false**, the window is fixed. This means the booking window only considers the next 'value' days from the\n        moment someone is trying to book. For example, if 'value' is 3, availability is only on Mondays, and the current \n        date is November 10, the booker will only see slots on November 11 because the window is restricted to the next \n        3 calendar days (November 10–12).\n    "
           }
         },
-        "required": ["type", "value"]
+        "required": [
+          "type",
+          "value"
+        ]
       },
       "CalendarDaysWindow_2024_06_14": {
         "type": "object",
         "properties": {
           "type": {
             "type": "string",
-            "enum": ["businessDays", "calendarDays", "range"],
+            "enum": [
+              "businessDays",
+              "calendarDays",
+              "range"
+            ],
             "description": "Whether the window should be business days, calendar days or a range of dates"
           },
           "value": {
@@ -7913,18 +8523,28 @@
             "description": "\n      Determines the behavior of the booking window:\n      - If **true**, the window is rolling. This means the number of available days will always be equal the specified 'value' \n        and adjust dynamically as bookings are made. For example, if 'value' is 3 and availability is only on Mondays, \n        a booker attempting to schedule on November 10 will see slots on November 11, 18, and 25. As one of these days \n        becomes fully booked, a new day (e.g., December 2) will open up to ensure 3 available days are always visible.\n      - If **false**, the window is fixed. This means the booking window only considers the next 'value' days from the\n        moment someone is trying to book. For example, if 'value' is 3, availability is only on Mondays, and the current \n        date is November 10, the booker will only see slots on November 11 because the window is restricted to the next \n        3 calendar days (November 10–12).\n    "
           }
         },
-        "required": ["type", "value"]
+        "required": [
+          "type",
+          "value"
+        ]
       },
       "RangeWindow_2024_06_14": {
         "type": "object",
         "properties": {
           "type": {
             "type": "string",
-            "enum": ["businessDays", "calendarDays", "range"],
+            "enum": [
+              "businessDays",
+              "calendarDays",
+              "range"
+            ],
             "description": "Whether the window should be business days, calendar days or a range of dates"
           },
           "value": {
-            "example": ["2030-09-05", "2030-09-09"],
+            "example": [
+              "2030-09-05",
+              "2030-09-09"
+            ],
             "description": "Date range for when this event can be booked.",
             "type": "array",
             "items": {
@@ -7932,7 +8552,10 @@
             }
           }
         },
-        "required": ["type", "value"]
+        "required": [
+          "type",
+          "value"
+        ]
       },
       "BaseBookingLimitsCount_2024_06_14": {
         "type": "object",
@@ -7986,7 +8609,9 @@
             "example": true
           }
         },
-        "required": ["disabled"]
+        "required": [
+          "disabled"
+        ]
       },
       "BaseBookingLimitsDuration_2024_06_14": {
         "type": "object",
@@ -8028,10 +8653,18 @@
           },
           "frequency": {
             "type": "string",
-            "enum": ["yearly", "monthly", "weekly"]
+            "enum": [
+              "yearly",
+              "monthly",
+              "weekly"
+            ]
           }
         },
-        "required": ["interval", "occurrences", "frequency"]
+        "required": [
+          "interval",
+          "occurrences",
+          "frequency"
+        ]
       },
       "NoticeThreshold_2024_06_14": {
         "type": "object",
@@ -8047,7 +8680,10 @@
             "example": 30
           }
         },
-        "required": ["unit", "count"]
+        "required": [
+          "unit",
+          "count"
+        ]
       },
       "BaseConfirmationPolicy_2024_06_14": {
         "type": "object",
@@ -8055,7 +8691,10 @@
           "type": {
             "type": "string",
             "description": "The policy that determines when confirmation is required",
-            "enum": ["always", "time"],
+            "enum": [
+              "always",
+              "time"
+            ],
             "example": "always"
           },
           "noticeThreshold": {
@@ -8071,7 +8710,10 @@
             "description": "Unconfirmed bookings still block calendar slots."
           }
         },
-        "required": ["type", "blockUnconfirmedBookingsInBooker"]
+        "required": [
+          "type",
+          "blockUnconfirmedBookingsInBooker"
+        ]
       },
       "Seats_2024_06_14": {
         "type": "object",
@@ -8092,7 +8734,11 @@
             "example": true
           }
         },
-        "required": ["seatsPerTimeSlot", "showAttendeeInfo", "showAvailabilityCount"]
+        "required": [
+          "seatsPerTimeSlot",
+          "showAttendeeInfo",
+          "showAvailabilityCount"
+        ]
       },
       "InputAttendeeAddressLocation_2024_06_14": {
         "type": "object",
@@ -8103,7 +8749,9 @@
             "description": "only allowed value for type is `attendeeAddress`"
           }
         },
-        "required": ["type"]
+        "required": [
+          "type"
+        ]
       },
       "InputAttendeePhoneLocation_2024_06_14": {
         "type": "object",
@@ -8114,7 +8762,9 @@
             "description": "only allowed value for type is `attendeePhone`"
           }
         },
-        "required": ["type"]
+        "required": [
+          "type"
+        ]
       },
       "InputAttendeeDefinedLocation_2024_06_14": {
         "type": "object",
@@ -8125,7 +8775,9 @@
             "description": "only allowed value for type is `attendeeDefined`"
           }
         },
-        "required": ["type"]
+        "required": [
+          "type"
+        ]
       },
       "NameDefaultFieldInput_2024_06_14": {
         "type": "object",
@@ -8146,7 +8798,11 @@
             "description": "Disable this booking field if the URL contains query parameter with key equal to the slug and prefill it with the provided value.      For example, if URL contains query parameter `&name=bob`,      the name field will be prefilled with this value and disabled. In case of Booker atom need to pass 'name' to defaultFormValues prop with the desired value e.g. `defaultFormValues={{name: 'bob'}}`. See guide https://cal.com/docs/platform/guides/booking-fields"
           }
         },
-        "required": ["type", "label", "placeholder"]
+        "required": [
+          "type",
+          "label",
+          "placeholder"
+        ]
       },
       "EmailDefaultFieldInput_2024_06_14": {
         "type": "object",
@@ -8175,7 +8831,11 @@
             "description": "Disable this booking field if the URL contains query parameter with key equal to the slug and prefill it with the provided value.      For example, if URL contains query parameter `&email=bob@gmail.com`,      the email field will be prefilled with this value and disabled. In case of Booker atom need to pass 'email' to defaultFormValues prop with the desired value e.g. `defaultFormValues={{email: 'bob@gmail.com'}}`. See guide https://cal.com/docs/platform/guides/booking-field"
           }
         },
-        "required": ["type", "label", "placeholder"]
+        "required": [
+          "type",
+          "label",
+          "placeholder"
+        ]
       },
       "TitleDefaultFieldInput_2024_06_14": {
         "type": "object",
@@ -8203,7 +8863,9 @@
             "description": "Disable this booking field if the URL contains query parameter with key equal to the slug and prefill it with the provided value.      For example, if URL contains query parameter `&title=journey`,      the title field will be prefilled with this value and disabled. In case of Booker atom need to pass 'title' to defaultFormValues prop with the desired value e.g. `defaultFormValues={{title: 'very important meeting'}}`. See guide https://cal.com/docs/platform/guides/booking-field"
           }
         },
-        "required": ["slug"]
+        "required": [
+          "slug"
+        ]
       },
       "LocationDefaultFieldInput_2024_06_14": {
         "type": "object",
@@ -8217,7 +8879,9 @@
             "type": "string"
           }
         },
-        "required": ["slug"]
+        "required": [
+          "slug"
+        ]
       },
       "NotesDefaultFieldInput_2024_06_14": {
         "type": "object",
@@ -8245,7 +8909,9 @@
             "description": "Disable this booking field if the URL contains query parameter with key equal to the slug and prefill it with the provided value.      For example, if URL contains query parameter `&notes=journey`,      the notes field will be prefilled with this value and disabled. In case of Booker atom need to pass 'notes' to defaultFormValues prop with the desired value e.g. `defaultFormValues={{notes: 'bring notebook and paper'}}`. See guide https://cal.com/docs/platform/guides/booking-field"
           }
         },
-        "required": ["slug"]
+        "required": [
+          "slug"
+        ]
       },
       "GuestsDefaultFieldInput_2024_06_14": {
         "type": "object",
@@ -8273,7 +8939,9 @@
             "description": "Disable this booking field if the URL contains query parameter with key equal to the slug and prefill it with the provided value.      For example, if URL contains query parameter `&guests=bob@cal.com`,      the guests field will be prefilled with this value and disabled. In case of Booker atom need to pass 'guests' to defaultFormValues prop with the desired value e.g. `defaultFormValues={{guests: ['bob@gmail.com', 'alice@gmail.com']}}`. See guide https://cal.com/docs/platform/guides/booking-field"
           }
         },
-        "required": ["slug"]
+        "required": [
+          "slug"
+        ]
       },
       "RescheduleReasonDefaultFieldInput_2024_06_14": {
         "type": "object",
@@ -8301,7 +8969,9 @@
             "description": "Disable this booking field if the URL contains query parameter with key equal to the slug and prefill it with the provided value.      For example, if URL contains query parameter `&rescheduleReason=travel`,      the rescheduleReason field will be prefilled with this value and disabled. In case of Booker atom need to pass 'rescheduleReason' to defaultFormValues prop with the desired value e.g. `defaultFormValues={{rescheduleReason: 'bob'}}`. See guide https://cal.com/docs/platform/guides/booking-field"
           }
         },
-        "required": ["slug"]
+        "required": [
+          "slug"
+        ]
       },
       "InputOrganizersDefaultApp_2024_06_14": {
         "type": "object",
@@ -8312,7 +8982,9 @@
             "description": "only allowed value for type is `organizersDefaultApp`"
           }
         },
-        "required": ["type"]
+        "required": [
+          "type"
+        ]
       },
       "EmailSettings_2024_06_14": {
         "type": "object",
@@ -8382,11 +9054,6 @@
           "disableTranscriptionForOrganizer": {
             "type": "boolean",
             "description": "If true, the organizer will not be able to receive transcription of the meeting"
-          },
-          "sendTranscriptionEmails": {
-            "type": "boolean",
-            "description": "Send emails with the transcription of the Cal Video after the meeting ends.",
-            "default": true
           }
         }
       },
@@ -8398,7 +9065,11 @@
             "example": 60
           },
           "lengthInMinutesOptions": {
-            "example": [15, 30, 60],
+            "example": [
+              15,
+              30,
+              60
+            ],
             "description": "If you want that user can choose between different lengths of the event you can specify them here. Must include the provided `lengthInMinutes`.",
             "type": "array",
             "items": {
@@ -8768,7 +9439,11 @@
             }
           }
         },
-        "required": ["lengthInMinutes", "title", "slug"]
+        "required": [
+          "lengthInMinutes",
+          "title",
+          "slug"
+        ]
       },
       "OutputAddressLocation_2024_06_14": {
         "type": "object",
@@ -8786,7 +9461,11 @@
             "type": "boolean"
           }
         },
-        "required": ["type", "address", "public"]
+        "required": [
+          "type",
+          "address",
+          "public"
+        ]
       },
       "OutputLinkLocation_2024_06_14": {
         "type": "object",
@@ -8804,7 +9483,11 @@
             "type": "boolean"
           }
         },
-        "required": ["type", "link", "public"]
+        "required": [
+          "type",
+          "link",
+          "public"
+        ]
       },
       "OutputIntegrationLocation_2024_06_14": {
         "type": "object",
@@ -8858,7 +9541,10 @@
             "description": "Credential ID associated with the integration"
           }
         },
-        "required": ["type", "integration"]
+        "required": [
+          "type",
+          "integration"
+        ]
       },
       "OutputPhoneLocation_2024_06_14": {
         "type": "object",
@@ -8876,7 +9562,11 @@
             "type": "boolean"
           }
         },
-        "required": ["type", "phone", "public"]
+        "required": [
+          "type",
+          "phone",
+          "public"
+        ]
       },
       "OutputOrganizersDefaultAppLocation_2024_06_14": {
         "type": "object",
@@ -8887,7 +9577,9 @@
             "description": "only allowed value for type is `organizersDefaultApp`"
           }
         },
-        "required": ["type"]
+        "required": [
+          "type"
+        ]
       },
       "OutputUnknownLocation_2024_06_14": {
         "type": "object",
@@ -8901,7 +9593,10 @@
             "type": "string"
           }
         },
-        "required": ["type", "location"]
+        "required": [
+          "type",
+          "location"
+        ]
       },
       "EmailDefaultFieldOutput_2024_06_14": {
         "type": "object",
@@ -8941,7 +9636,13 @@
             "default": "email"
           }
         },
-        "required": ["type", "label", "placeholder", "isDefault", "slug"]
+        "required": [
+          "type",
+          "label",
+          "placeholder",
+          "isDefault",
+          "slug"
+        ]
       },
       "NameDefaultFieldOutput_2024_06_14": {
         "type": "object",
@@ -8976,7 +9677,14 @@
             "type": "boolean"
           }
         },
-        "required": ["type", "label", "placeholder", "isDefault", "slug", "required"]
+        "required": [
+          "type",
+          "label",
+          "placeholder",
+          "isDefault",
+          "slug",
+          "required"
+        ]
       },
       "LocationDefaultFieldOutput_2024_06_14": {
         "type": "object",
@@ -9007,7 +9715,14 @@
             "type": "string"
           }
         },
-        "required": ["isDefault", "slug", "type", "required", "hidden", "label"]
+        "required": [
+          "isDefault",
+          "slug",
+          "type",
+          "required",
+          "hidden",
+          "label"
+        ]
       },
       "RescheduleReasonDefaultFieldOutput_2024_06_14": {
         "type": "object",
@@ -9046,7 +9761,11 @@
             "default": "textarea"
           }
         },
-        "required": ["slug", "isDefault", "type"]
+        "required": [
+          "slug",
+          "isDefault",
+          "type"
+        ]
       },
       "TitleDefaultFieldOutput_2024_06_14": {
         "type": "object",
@@ -9085,7 +9804,11 @@
             "default": "text"
           }
         },
-        "required": ["slug", "isDefault", "type"]
+        "required": [
+          "slug",
+          "isDefault",
+          "type"
+        ]
       },
       "NotesDefaultFieldOutput_2024_06_14": {
         "type": "object",
@@ -9124,7 +9847,11 @@
             "default": "textarea"
           }
         },
-        "required": ["slug", "isDefault", "type"]
+        "required": [
+          "slug",
+          "isDefault",
+          "type"
+        ]
       },
       "GuestsDefaultFieldOutput_2024_06_14": {
         "type": "object",
@@ -9163,7 +9890,11 @@
             "default": "multiemail"
           }
         },
-        "required": ["slug", "isDefault", "type"]
+        "required": [
+          "slug",
+          "isDefault",
+          "type"
+        ]
       },
       "AddressFieldOutput_2024_06_14": {
         "type": "object",
@@ -9204,7 +9935,15 @@
             "default": false
           }
         },
-        "required": ["type", "slug", "label", "required", "placeholder", "hidden", "isDefault"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "placeholder",
+          "hidden",
+          "isDefault"
+        ]
       },
       "BooleanFieldOutput_2024_06_14": {
         "type": "object",
@@ -9241,7 +9980,14 @@
             "default": false
           }
         },
-        "required": ["type", "slug", "label", "required", "hidden", "isDefault"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "hidden",
+          "isDefault"
+        ]
       },
       "CheckboxGroupFieldOutput_2024_06_14": {
         "type": "object",
@@ -9264,7 +10010,10 @@
             "type": "boolean"
           },
           "options": {
-            "example": ["Checkbox 1", "Checkbox 2"],
+            "example": [
+              "Checkbox 1",
+              "Checkbox 2"
+            ],
             "type": "array",
             "items": {
               "type": "string"
@@ -9285,7 +10034,15 @@
             "default": false
           }
         },
-        "required": ["type", "slug", "label", "required", "options", "hidden", "isDefault"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "options",
+          "hidden",
+          "isDefault"
+        ]
       },
       "MultiEmailFieldOutput_2024_06_14": {
         "type": "object",
@@ -9326,7 +10083,15 @@
             "default": false
           }
         },
-        "required": ["type", "slug", "label", "required", "placeholder", "hidden", "isDefault"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "placeholder",
+          "hidden",
+          "isDefault"
+        ]
       },
       "MultiSelectFieldOutput_2024_06_14": {
         "type": "object",
@@ -9349,7 +10114,10 @@
             "type": "boolean"
           },
           "options": {
-            "example": ["Option 1", "Option 2"],
+            "example": [
+              "Option 1",
+              "Option 2"
+            ],
             "type": "array",
             "items": {
               "type": "string"
@@ -9370,7 +10138,15 @@
             "default": false
           }
         },
-        "required": ["type", "slug", "label", "required", "options", "hidden", "isDefault"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "options",
+          "hidden",
+          "isDefault"
+        ]
       },
       "UrlFieldOutput_2024_06_14": {
         "type": "object",
@@ -9411,7 +10187,15 @@
             "default": false
           }
         },
-        "required": ["type", "slug", "label", "required", "placeholder", "hidden", "isDefault"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "placeholder",
+          "hidden",
+          "isDefault"
+        ]
       },
       "NumberFieldOutput_2024_06_14": {
         "type": "object",
@@ -9452,7 +10236,15 @@
             "default": false
           }
         },
-        "required": ["type", "slug", "label", "required", "placeholder", "hidden", "isDefault"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "placeholder",
+          "hidden",
+          "isDefault"
+        ]
       },
       "PhoneFieldOutput_2024_06_14": {
         "type": "object",
@@ -9491,7 +10283,15 @@
             "default": false
           }
         },
-        "required": ["type", "slug", "label", "required", "placeholder", "hidden", "isDefault"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "placeholder",
+          "hidden",
+          "isDefault"
+        ]
       },
       "RadioGroupFieldOutput_2024_06_14": {
         "type": "object",
@@ -9514,7 +10314,10 @@
             "type": "boolean"
           },
           "options": {
-            "example": ["Radio 1", "Radio 2"],
+            "example": [
+              "Radio 1",
+              "Radio 2"
+            ],
             "type": "array",
             "items": {
               "type": "string"
@@ -9535,7 +10338,15 @@
             "default": false
           }
         },
-        "required": ["type", "slug", "label", "required", "options", "hidden", "isDefault"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "options",
+          "hidden",
+          "isDefault"
+        ]
       },
       "SelectFieldOutput_2024_06_14": {
         "type": "object",
@@ -9562,7 +10373,10 @@
             "example": "Select..."
           },
           "options": {
-            "example": ["Option 1", "Option 2"],
+            "example": [
+              "Option 1",
+              "Option 2"
+            ],
             "type": "array",
             "items": {
               "type": "string"
@@ -9583,7 +10397,16 @@
             "default": false
           }
         },
-        "required": ["type", "slug", "label", "required", "placeholder", "options", "hidden", "isDefault"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "placeholder",
+          "options",
+          "hidden",
+          "isDefault"
+        ]
       },
       "TextAreaFieldOutput_2024_06_14": {
         "type": "object",
@@ -9624,7 +10447,15 @@
             "default": false
           }
         },
-        "required": ["type", "slug", "label", "required", "placeholder", "hidden", "isDefault"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "placeholder",
+          "hidden",
+          "isDefault"
+        ]
       },
       "TextFieldOutput_2024_06_14": {
         "type": "object",
@@ -9665,7 +10496,15 @@
             "default": false
           }
         },
-        "required": ["type", "slug", "label", "required", "placeholder", "hidden", "isDefault"]
+        "required": [
+          "type",
+          "slug",
+          "label",
+          "required",
+          "placeholder",
+          "hidden",
+          "isDefault"
+        ]
       },
       "BookerActiveBookingsLimitOutput_2024_06_14": {
         "type": "object",
@@ -9718,7 +10557,11 @@
             "example": 60
           },
           "lengthInMinutesOptions": {
-            "example": [15, 30, 60],
+            "example": [
+              15,
+              30,
+              60
+            ],
             "description": "If you want that user can choose between different lengths of the event you can specify them here. Must include the provided `lengthInMinutes`.",
             "type": "array",
             "items": {
@@ -10052,14 +10895,20 @@
         "properties": {
           "status": {
             "type": "string",
-            "enum": ["success", "error"],
+            "enum": [
+              "success",
+              "error"
+            ],
             "example": "success"
           },
           "data": {
             "$ref": "#/components/schemas/EventTypeOutput_2024_06_14"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "EventTypeTeam": {
         "type": "object",
@@ -10116,7 +10965,11 @@
             "example": 60
           },
           "lengthInMinutesOptions": {
-            "example": [15, 30, 60],
+            "example": [
+              15,
+              30,
+              60
+            ],
             "description": "If you want that user can choose between different lengths of the event you can specify them here. Must include the provided `lengthInMinutes`.",
             "type": "array",
             "items": {
@@ -10426,7 +11279,11 @@
           },
           "schedulingType": {
             "type": "string",
-            "enum": ["roundRobin", "collective", "managed"]
+            "enum": [
+              "roundRobin",
+              "collective",
+              "managed"
+            ]
           },
           "team": {
             "$ref": "#/components/schemas/EventTypeTeam"
@@ -10475,7 +11332,10 @@
         "properties": {
           "status": {
             "type": "string",
-            "enum": ["success", "error"],
+            "enum": [
+              "success",
+              "error"
+            ],
             "example": "success"
           },
           "data": {
@@ -10489,14 +11349,20 @@
             ]
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "GetEventTypesOutput_2024_06_14": {
         "type": "object",
         "properties": {
           "status": {
             "type": "string",
-            "enum": ["success", "error"],
+            "enum": [
+              "success",
+              "error"
+            ],
             "example": "success"
           },
           "data": {
@@ -10506,7 +11372,10 @@
             }
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "UpdateEventTypeInput_2024_06_14": {
         "type": "object",
@@ -10516,7 +11385,11 @@
             "example": 60
           },
           "lengthInMinutesOptions": {
-            "example": [15, 30, 60],
+            "example": [
+              15,
+              30,
+              60
+            ],
             "description": "If you want that user can choose between different lengths of the event you can specify them here. Must include the provided `lengthInMinutes`.",
             "type": "array",
             "items": {
@@ -10889,14 +11762,20 @@
         "properties": {
           "status": {
             "type": "string",
-            "enum": ["success", "error"],
+            "enum": [
+              "success",
+              "error"
+            ],
             "example": "success"
           },
           "data": {
             "$ref": "#/components/schemas/EventTypeOutput_2024_06_14"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "DeleteData_2024_06_14": {
         "type": "object",
@@ -10917,21 +11796,32 @@
             "type": "string"
           }
         },
-        "required": ["id", "lengthInMinutes", "title", "slug"]
+        "required": [
+          "id",
+          "lengthInMinutes",
+          "title",
+          "slug"
+        ]
       },
       "DeleteEventTypeOutput_2024_06_14": {
         "type": "object",
         "properties": {
           "status": {
             "type": "string",
-            "enum": ["success", "error"],
+            "enum": [
+              "success",
+              "error"
+            ],
             "example": "success"
           },
           "data": {
             "$ref": "#/components/schemas/DeleteData_2024_06_14"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "SelectedCalendarsInputDto": {
         "type": "object",
@@ -10949,7 +11839,11 @@
             "type": "string"
           }
         },
-        "required": ["integration", "externalId", "credentialId"]
+        "required": [
+          "integration",
+          "externalId",
+          "credentialId"
+        ]
       },
       "SelectedCalendarOutputDto": {
         "type": "object",
@@ -10968,7 +11862,12 @@
             "nullable": true
           }
         },
-        "required": ["userId", "integration", "externalId", "credentialId"]
+        "required": [
+          "userId",
+          "integration",
+          "externalId",
+          "credentialId"
+        ]
       },
       "SelectedCalendarOutputResponseDto": {
         "type": "object",
@@ -10976,13 +11875,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/SelectedCalendarOutputDto"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "StripConnectOutputDto": {
         "type": "object",
@@ -10991,7 +11896,9 @@
             "type": "string"
           }
         },
-        "required": ["authUrl"]
+        "required": [
+          "authUrl"
+        ]
       },
       "StripConnectOutputResponseDto": {
         "type": "object",
@@ -10999,13 +11906,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/StripConnectOutputDto"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "StripCredentialsSaveOutputResponseDto": {
         "type": "object",
@@ -11014,7 +11927,9 @@
             "type": "string"
           }
         },
-        "required": ["url"]
+        "required": [
+          "url"
+        ]
       },
       "StripCredentialsCheckOutputResponseDto": {
         "type": "object",
@@ -11024,18 +11939,31 @@
             "example": "success"
           }
         },
-        "required": ["status"]
+        "required": [
+          "status"
+        ]
       },
       "ScheduleAvailabilityInput_2024_06_11": {
         "type": "object",
         "properties": {
           "days": {
             "type": "array",
-            "example": ["Monday", "Tuesday"],
+            "example": [
+              "Monday",
+              "Tuesday"
+            ],
             "description": "Array of days when schedule is active.",
             "items": {
               "type": "string",
-              "enum": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"]
+              "enum": [
+                "Monday",
+                "Tuesday",
+                "Wednesday",
+                "Thursday",
+                "Friday",
+                "Saturday",
+                "Sunday"
+              ]
             }
           },
           "startTime": {
@@ -11049,7 +11977,11 @@
             "description": "endTime must be a valid time in format HH:MM e.g. 15:00"
           }
         },
-        "required": ["days", "startTime", "endTime"]
+        "required": [
+          "days",
+          "startTime",
+          "endTime"
+        ]
       },
       "ScheduleOverrideInput_2024_06_11": {
         "type": "object",
@@ -11069,7 +12001,11 @@
             "description": "endTime must be a valid time in format HH:MM e.g. 13:00"
           }
         },
-        "required": ["date", "startTime", "endTime"]
+        "required": [
+          "date",
+          "startTime",
+          "endTime"
+        ]
       },
       "CreateScheduleInput_2024_06_11": {
         "type": "object",
@@ -11087,12 +12023,18 @@
             "description": "Each object contains days and times when the user is available. If not passed, the default availability is Monday to Friday from 09:00 to 17:00.",
             "example": [
               {
-                "days": ["Monday", "Tuesday"],
+                "days": [
+                  "Monday",
+                  "Tuesday"
+                ],
                 "startTime": "17:00",
                 "endTime": "19:00"
               },
               {
-                "days": ["Wednesday", "Thursday"],
+                "days": [
+                  "Wednesday",
+                  "Thursday"
+                ],
                 "startTime": "16:00",
                 "endTime": "20:00"
               }
@@ -11122,7 +12064,11 @@
             }
           }
         },
-        "required": ["name", "timeZone", "isDefault"]
+        "required": [
+          "name",
+          "timeZone",
+          "isDefault"
+        ]
       },
       "ScheduleOutput_2024_06_11": {
         "type": "object",
@@ -11146,12 +12092,18 @@
           "availability": {
             "example": [
               {
-                "days": ["Monday", "Tuesday"],
+                "days": [
+                  "Monday",
+                  "Tuesday"
+                ],
                 "startTime": "17:00",
                 "endTime": "19:00"
               },
               {
-                "days": ["Wednesday", "Thursday"],
+                "days": [
+                  "Wednesday",
+                  "Thursday"
+                ],
                 "startTime": "16:00",
                 "endTime": "20:00"
               }
@@ -11179,7 +12131,15 @@
             }
           }
         },
-        "required": ["id", "ownerId", "name", "timeZone", "availability", "isDefault", "overrides"]
+        "required": [
+          "id",
+          "ownerId",
+          "name",
+          "timeZone",
+          "availability",
+          "isDefault",
+          "overrides"
+        ]
       },
       "CreateScheduleOutput_2024_06_11": {
         "type": "object",
@@ -11187,13 +12147,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/ScheduleOutput_2024_06_11"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "GetDefaultScheduleOutput_2024_06_11": {
         "type": "object",
@@ -11201,13 +12167,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/ScheduleOutput_2024_06_11"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "GetScheduleOutput_2024_06_11": {
         "type": "object",
@@ -11215,7 +12187,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "nullable": true,
@@ -11229,7 +12204,10 @@
             "type": "object"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "GetSchedulesOutput_2024_06_11": {
         "type": "object",
@@ -11237,7 +12215,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "type": "array",
@@ -11249,7 +12230,10 @@
             "type": "object"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "UpdateScheduleInput_2024_06_11": {
         "type": "object",
@@ -11265,7 +12249,10 @@
           "availability": {
             "example": [
               {
-                "days": ["Monday", "Tuesday"],
+                "days": [
+                  "Monday",
+                  "Tuesday"
+                ],
                 "startTime": "09:00",
                 "endTime": "10:00"
               }
@@ -11300,7 +12287,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/ScheduleOutput_2024_06_11"
@@ -11309,7 +12299,10 @@
             "type": "object"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "DeleteScheduleOutput_2024_06_11": {
         "type": "object",
@@ -11317,10 +12310,15 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           }
         },
-        "required": ["status"]
+        "required": [
+          "status"
+        ]
       },
       "CreatePrivateLinkInput": {
         "type": "object",
@@ -11371,7 +12369,13 @@
             "example": "2025-12-31T23:59:59.000Z"
           }
         },
-        "required": ["linkId", "eventTypeId", "isExpired", "bookingUrl", "expiresAt"]
+        "required": [
+          "linkId",
+          "eventTypeId",
+          "isExpired",
+          "bookingUrl",
+          "expiresAt"
+        ]
       },
       "UsageBasedPrivateLinkOutput": {
         "type": "object",
@@ -11408,7 +12412,14 @@
             "example": 3
           }
         },
-        "required": ["linkId", "eventTypeId", "isExpired", "bookingUrl", "maxUsageCount", "usageCount"]
+        "required": [
+          "linkId",
+          "eventTypeId",
+          "isExpired",
+          "bookingUrl",
+          "maxUsageCount",
+          "usageCount"
+        ]
       },
       "CreatePrivateLinkOutput": {
         "type": "object",
@@ -11430,7 +12441,10 @@
             ]
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "GetPrivateLinksOutput": {
         "type": "object",
@@ -11455,7 +12469,10 @@
             }
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "UpdatePrivateLinkBody": {
         "type": "object",
@@ -11494,7 +12511,10 @@
             ]
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "DeletePrivateLinkOutput": {
         "type": "object",
@@ -11519,7 +12539,10 @@
             }
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "MeOrgOutput": {
         "type": "object",
@@ -11531,7 +12554,10 @@
             "type": "number"
           }
         },
-        "required": ["isPlatform", "id"]
+        "required": [
+          "isPlatform",
+          "id"
+        ]
       },
       "MeOutput": {
         "type": "object",
@@ -11598,13 +12624,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/MeOutput"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "UpdateMeOutput": {
         "type": "object",
@@ -11612,20 +12644,29 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/MeOutput"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "CreateIcsFeedInputDto": {
         "type": "object",
         "properties": {
           "urls": {
             "type": "array",
-            "example": ["https://cal.com/ics/feed.ics", "http://cal.com/ics/feed.ics"],
+            "example": [
+              "https://cal.com/ics/feed.ics",
+              "http://cal.com/ics/feed.ics"
+            ],
             "description": "An array of ICS URLs",
             "items": {
               "type": "string",
@@ -11639,7 +12680,9 @@
             "description": "Whether to allowing writing to the calendar or not"
           }
         },
-        "required": ["urls"]
+        "required": [
+          "urls"
+        ]
       },
       "CreateIcsFeedOutput": {
         "type": "object",
@@ -11679,7 +12722,14 @@
             "description": "Whether the calendar credentials are valid or not"
           }
         },
-        "required": ["id", "type", "userId", "teamId", "appId", "invalid"]
+        "required": [
+          "id",
+          "type",
+          "userId",
+          "teamId",
+          "appId",
+          "invalid"
+        ]
       },
       "CreateIcsFeedOutputResponseDto": {
         "type": "object",
@@ -11687,13 +12737,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/CreateIcsFeedOutput"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "BusyTimesOutput": {
         "type": "object",
@@ -11711,7 +12767,10 @@
             "nullable": true
           }
         },
-        "required": ["start", "end"]
+        "required": [
+          "start",
+          "end"
+        ]
       },
       "GetBusyTimesOutput": {
         "type": "object",
@@ -11719,7 +12778,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "type": "array",
@@ -11728,7 +12790,10 @@
             }
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "Integration": {
         "type": "object",
@@ -11837,7 +12902,13 @@
             "nullable": true
           }
         },
-        "required": ["externalId", "primary", "readOnly", "isSelected", "credentialId"]
+        "required": [
+          "externalId",
+          "primary",
+          "readOnly",
+          "isSelected",
+          "credentialId"
+        ]
       },
       "Calendar": {
         "type": "object",
@@ -11872,7 +12943,12 @@
             "nullable": true
           }
         },
-        "required": ["externalId", "readOnly", "isSelected", "credentialId"]
+        "required": [
+          "externalId",
+          "readOnly",
+          "isSelected",
+          "credentialId"
+        ]
       },
       "ConnectedCalendar": {
         "type": "object",
@@ -11897,7 +12973,10 @@
             }
           }
         },
-        "required": ["integration", "credentialId"]
+        "required": [
+          "integration",
+          "credentialId"
+        ]
       },
       "DestinationCalendar": {
         "type": "object",
@@ -11951,11 +13030,7 @@
         "required": [
           "id",
           "integration",
-          "externalId",
-          "primaryEmail",
-          "userId",
-          "eventTypeId",
-          "credentialId"
+          "externalId"
         ]
       },
       "ConnectedCalendarsData": {
@@ -11971,7 +13046,10 @@
             "$ref": "#/components/schemas/DestinationCalendar"
           }
         },
-        "required": ["connectedCalendars", "destinationCalendar"]
+        "required": [
+          "connectedCalendars",
+          "destinationCalendar"
+        ]
       },
       "ConnectedCalendarsOutput": {
         "type": "object",
@@ -11979,13 +13057,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/ConnectedCalendarsData"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "CreateCalendarCredentialsInput": {
         "type": "object",
@@ -11997,7 +13081,10 @@
             "type": "string"
           }
         },
-        "required": ["username", "password"]
+        "required": [
+          "username",
+          "password"
+        ]
       },
       "DeleteCalendarCredentialsInputBodyDto": {
         "type": "object",
@@ -12008,7 +13095,9 @@
             "description": "Credential ID of the calendar to delete, as returned by the /calendars endpoint"
           }
         },
-        "required": ["id"]
+        "required": [
+          "id"
+        ]
       },
       "DeletedCalendarCredentialsOutputDto": {
         "type": "object",
@@ -12036,7 +13125,14 @@
             "nullable": true
           }
         },
-        "required": ["id", "type", "userId", "teamId", "appId", "invalid"]
+        "required": [
+          "id",
+          "type",
+          "userId",
+          "teamId",
+          "appId",
+          "invalid"
+        ]
       },
       "DeletedCalendarCredentialsOutputResponseDto": {
         "type": "object",
@@ -12044,13 +13140,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/DeletedCalendarCredentialsOutputDto"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "BookingInputAddressLocation_2024_08_13": {
         "type": "object",
@@ -12061,7 +13163,9 @@
             "description": "only allowed value for type is `address` - it refers to address defined by the organizer."
           }
         },
-        "required": ["type"]
+        "required": [
+          "type"
+        ]
       },
       "BookingInputAttendeeAddressLocation_2024_08_13": {
         "type": "object",
@@ -12076,7 +13180,10 @@
             "example": "123 Example St, City, Country"
           }
         },
-        "required": ["type", "address"]
+        "required": [
+          "type",
+          "address"
+        ]
       },
       "BookingInputAttendeeDefinedLocation_2024_08_13": {
         "type": "object",
@@ -12091,7 +13198,10 @@
             "example": "321 Example St, City, Country"
           }
         },
-        "required": ["type", "location"]
+        "required": [
+          "type",
+          "location"
+        ]
       },
       "BookingInputAttendeePhoneLocation_2024_08_13": {
         "type": "object",
@@ -12106,7 +13216,10 @@
             "example": "+37120993151"
           }
         },
-        "required": ["type", "phone"]
+        "required": [
+          "type",
+          "phone"
+        ]
       },
       "BookingInputIntegrationLocation_2024_08_13": {
         "type": "object",
@@ -12152,7 +13265,10 @@
             ]
           }
         },
-        "required": ["type", "integration"]
+        "required": [
+          "type",
+          "integration"
+        ]
       },
       "BookingInputLinkLocation_2024_08_13": {
         "type": "object",
@@ -12163,7 +13279,9 @@
             "description": "only allowed value for type is `link` - it refers to link defined by the organizer."
           }
         },
-        "required": ["type"]
+        "required": [
+          "type"
+        ]
       },
       "BookingInputPhoneLocation_2024_08_13": {
         "type": "object",
@@ -12174,7 +13292,9 @@
             "description": "only allowed value for type is `phone` - it refers to phone defined by the organizer."
           }
         },
-        "required": ["type"]
+        "required": [
+          "type"
+        ]
       },
       "BookingInputOrganizersDefaultAppLocation_2024_08_13": {
         "type": "object",
@@ -12185,7 +13305,9 @@
             "description": "only available for team event types and the only allowed value for type is `organizersDefaultApp` - it refers to the default app defined by the organizer."
           }
         },
-        "required": ["type"]
+        "required": [
+          "type"
+        ]
       },
       "ValidateBookingLocation_2024_08_13": {
         "type": "object",
@@ -12266,7 +13388,10 @@
             "example": "john.doe@example.com"
           }
         },
-        "required": ["name", "timeZone"]
+        "required": [
+          "name",
+          "timeZone"
+        ]
       },
       "Routing": {
         "type": "object",
@@ -12278,7 +13403,10 @@
           },
           "teamMemberIds": {
             "description": "Array of team member IDs that were routed to handle this booking.",
-            "example": [101, 102],
+            "example": [
+              101,
+              102
+            ],
             "type": "array",
             "items": {
               "type": "number"
@@ -12305,7 +13433,10 @@
             "example": "Account"
           }
         },
-        "required": ["responseId", "teamMemberIds"]
+        "required": [
+          "responseId",
+          "teamMemberIds"
+        ]
       },
       "CreateBookingInput_2024_08_13": {
         "type": "object",
@@ -12357,7 +13488,10 @@
           },
           "guests": {
             "description": "An optional list of guest emails attending the event.",
-            "example": ["guest1@example.com", "guest2@example.com"],
+            "example": [
+              "guest1@example.com",
+              "guest2@example.com"
+            ],
             "type": "array",
             "items": {
               "type": "string"
@@ -12414,7 +13548,10 @@
             "description": "Routing information from routing forms that determined the booking assignment. Both responseId and teamMemberIds are required if provided.",
             "example": {
               "responseId": 123,
-              "teamMemberIds": [101, 102]
+              "teamMemberIds": [
+                101,
+                102
+              ]
             },
             "allOf": [
               {
@@ -12428,7 +13565,10 @@
             "example": "123456"
           }
         },
-        "required": ["start", "attendee"]
+        "required": [
+          "start",
+          "attendee"
+        ]
       },
       "CreateRecurringBookingInput_2024_08_13": {
         "type": "object",
@@ -12480,7 +13620,10 @@
           },
           "guests": {
             "description": "An optional list of guest emails attending the event.",
-            "example": ["guest1@example.com", "guest2@example.com"],
+            "example": [
+              "guest1@example.com",
+              "guest2@example.com"
+            ],
             "type": "array",
             "items": {
               "type": "string"
@@ -12537,7 +13680,10 @@
             "description": "Routing information from routing forms that determined the booking assignment. Both responseId and teamMemberIds are required if provided.",
             "example": {
               "responseId": 123,
-              "teamMemberIds": [101, 102]
+              "teamMemberIds": [
+                101,
+                102
+              ]
             },
             "allOf": [
               {
@@ -12556,7 +13702,10 @@
             "example": 5
           }
         },
-        "required": ["start", "attendee"]
+        "required": [
+          "start",
+          "attendee"
+        ]
       },
       "BookingHost": {
         "type": "object",
@@ -12587,7 +13736,14 @@
             "example": "America/Los_Angeles"
           }
         },
-        "required": ["id", "name", "email", "displayEmail", "username", "timeZone"]
+        "required": [
+          "id",
+          "name",
+          "email",
+          "displayEmail",
+          "username",
+          "timeZone"
+        ]
       },
       "EventType": {
         "type": "object",
@@ -12601,7 +13757,10 @@
             "example": "some-event"
           }
         },
-        "required": ["id", "slug"]
+        "required": [
+          "id",
+          "slug"
+        ]
       },
       "BookingAttendee": {
         "type": "object",
@@ -12681,7 +13840,13 @@
             "example": "+1234567890"
           }
         },
-        "required": ["name", "email", "displayEmail", "timeZone", "absent"]
+        "required": [
+          "name",
+          "email",
+          "displayEmail",
+          "timeZone",
+          "absent"
+        ]
       },
       "BookingOutput_2024_08_13": {
         "type": "object",
@@ -12710,7 +13875,12 @@
           },
           "status": {
             "type": "string",
-            "enum": ["cancelled", "accepted", "rejected", "pending"],
+            "enum": [
+              "cancelled",
+              "accepted",
+              "rejected",
+              "pending"
+            ],
             "example": "accepted"
           },
           "cancellationReason": {
@@ -12804,7 +13974,10 @@
             }
           },
           "guests": {
-            "example": ["guest1@example.com", "guest2@example.com"],
+            "example": [
+              "guest1@example.com",
+              "guest2@example.com"
+            ],
             "type": "array",
             "items": {
               "type": "string"
@@ -12865,7 +14038,12 @@
           },
           "status": {
             "type": "string",
-            "enum": ["cancelled", "accepted", "rejected", "pending"],
+            "enum": [
+              "cancelled",
+              "accepted",
+              "rejected",
+              "pending"
+            ],
             "example": "accepted"
           },
           "cancellationReason": {
@@ -12959,7 +14137,10 @@
             }
           },
           "guests": {
-            "example": ["guest1@example.com", "guest2@example.com"],
+            "example": [
+              "guest1@example.com",
+              "guest2@example.com"
+            ],
             "type": "array",
             "items": {
               "type": "string"
@@ -13130,7 +14311,12 @@
           },
           "status": {
             "type": "string",
-            "enum": ["cancelled", "accepted", "rejected", "pending"],
+            "enum": [
+              "cancelled",
+              "accepted",
+              "rejected",
+              "pending"
+            ],
             "example": "accepted"
           },
           "cancellationReason": {
@@ -13275,7 +14461,12 @@
           },
           "status": {
             "type": "string",
-            "enum": ["cancelled", "accepted", "rejected", "pending"],
+            "enum": [
+              "cancelled",
+              "accepted",
+              "rejected",
+              "pending"
+            ],
             "example": "accepted"
           },
           "cancellationReason": {
@@ -13404,7 +14595,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "oneOf": [
@@ -13430,7 +14624,10 @@
             "description": "Booking data, which can be either a BookingOutput object or an array of RecurringBookingOutput objects"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "GetSeatedBookingOutput_2024_08_13": {
         "type": "object",
@@ -13459,7 +14656,12 @@
           },
           "status": {
             "type": "string",
-            "enum": ["cancelled", "accepted", "rejected", "pending"],
+            "enum": [
+              "cancelled",
+              "accepted",
+              "rejected",
+              "pending"
+            ],
             "example": "accepted"
           },
           "cancellationReason": {
@@ -13599,7 +14801,12 @@
           },
           "status": {
             "type": "string",
-            "enum": ["cancelled", "accepted", "rejected", "pending"],
+            "enum": [
+              "cancelled",
+              "accepted",
+              "rejected",
+              "pending"
+            ],
             "example": "accepted"
           },
           "cancellationReason": {
@@ -13723,7 +14930,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "oneOf": [
@@ -13758,7 +14968,10 @@
             "type": "object"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "RecordingItem": {
         "type": "object",
@@ -13802,7 +15015,14 @@
             "example": "Error message"
           }
         },
-        "required": ["id", "roomName", "startTs", "status", "duration", "shareToken"]
+        "required": [
+          "id",
+          "roomName",
+          "startTs",
+          "status",
+          "duration",
+          "shareToken"
+        ]
       },
       "GetBookingRecordingsOutput": {
         "type": "object",
@@ -13810,7 +15030,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "error": {
             "type": "object"
@@ -13822,7 +15045,10 @@
             }
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "GetBookingTranscriptsOutput": {
         "type": "object",
@@ -13830,10 +15056,16 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
-            "example": ["https://transcript1.com", "https://transcript2.com"],
+            "example": [
+              "https://transcript1.com",
+              "https://transcript2.com"
+            ],
             "type": "array",
             "items": {
               "type": "string"
@@ -13843,7 +15075,10 @@
             "type": "object"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "PaginationMetaDto": {
         "type": "object",
@@ -13911,7 +15146,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "type": "array",
@@ -13940,7 +15178,11 @@
             "type": "object"
           }
         },
-        "required": ["status", "data", "pagination"]
+        "required": [
+          "status",
+          "data",
+          "pagination"
+        ]
       },
       "RescheduleBookingInput_2024_08_13": {
         "type": "object",
@@ -13965,7 +15207,9 @@
             "example": "123456"
           }
         },
-        "required": ["start"]
+        "required": [
+          "start"
+        ]
       },
       "RescheduleSeatedBookingInput_2024_08_13": {
         "type": "object",
@@ -13990,7 +15234,10 @@
             "example": "123456"
           }
         },
-        "required": ["start", "seatUid"]
+        "required": [
+          "start",
+          "seatUid"
+        ]
       },
       "RescheduleBookingOutput_2024_08_13": {
         "type": "object",
@@ -13998,7 +15245,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "oneOf": [
@@ -14018,7 +15268,10 @@
             "description": "Booking data, which can be either a BookingOutput object or a RecurringBookingOutput object"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "CancelBookingInput_2024_08_13": {
         "type": "object",
@@ -14046,7 +15299,9 @@
             "example": "User requested cancellation"
           }
         },
-        "required": ["seatUid"]
+        "required": [
+          "seatUid"
+        ]
       },
       "CancelBookingOutput_2024_08_13": {
         "type": "object",
@@ -14054,7 +15309,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "oneOf": [
@@ -14086,7 +15344,10 @@
             "description": "Booking data, which can be either a BookingOutput object, a RecurringBookingOutput object, or an array of RecurringBookingOutput objects"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "MarkAbsentAttendee": {
         "type": "object",
@@ -14098,7 +15359,10 @@
             "type": "boolean"
           }
         },
-        "required": ["email", "absent"]
+        "required": [
+          "email",
+          "absent"
+        ]
       },
       "MarkAbsentBookingInput_2024_08_13": {
         "type": "object",
@@ -14122,7 +15386,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "oneOf": [
@@ -14136,7 +15403,10 @@
             "description": "Booking data, which can be either a BookingOutput object or a RecurringBookingOutput object"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "ReassignedToDto": {
         "type": "object",
@@ -14159,7 +15429,12 @@
             "description": "Clean email for display purposes"
           }
         },
-        "required": ["id", "name", "email", "displayEmail"]
+        "required": [
+          "id",
+          "name",
+          "email",
+          "displayEmail"
+        ]
       },
       "ReassignBookingOutput_2024_08_13": {
         "type": "object",
@@ -14167,7 +15442,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "oneOf": [
@@ -14183,7 +15461,10 @@
             ]
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "ReassignToUserBookingInput_2024_08_13": {
         "type": "object",
@@ -14217,7 +15498,10 @@
             "description": "The link to the calendar"
           }
         },
-        "required": ["label", "link"]
+        "required": [
+          "label",
+          "link"
+        ]
       },
       "CalendarLinksOutput_2024_08_13": {
         "type": "object",
@@ -14235,7 +15519,10 @@
             }
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "BookingReference": {
         "type": "object",
@@ -14258,7 +15545,11 @@
             "description": "The id of the booking reference"
           }
         },
-        "required": ["type", "eventUid", "destinationCalendarId", "id"]
+        "required": [
+          "type",
+          "eventUid",
+          "id"
+        ]
       },
       "BookingReferencesOutput_2024_08_13": {
         "type": "object",
@@ -14276,7 +15567,10 @@
             }
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "CalMeetingParticipant": {
         "type": "object",
@@ -14300,7 +15594,12 @@
             "example": 3600
           }
         },
-        "required": ["userId", "userName", "joinTime", "duration"]
+        "required": [
+          "userId",
+          "userName",
+          "joinTime",
+          "duration"
+        ]
       },
       "CalMeetingSession": {
         "type": "object",
@@ -14336,7 +15635,15 @@
             }
           }
         },
-        "required": ["id", "room", "startTime", "duration", "ongoing", "maxParticipants", "participants"]
+        "required": [
+          "id",
+          "room",
+          "startTime",
+          "duration",
+          "ongoing",
+          "maxParticipants",
+          "participants"
+        ]
       },
       "GetBookingVideoSessionsOutput": {
         "type": "object",
@@ -14344,7 +15651,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "type": "array",
@@ -14356,7 +15666,10 @@
             "type": "object"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "BookingAttendeeWithId_2024_08_13": {
         "type": "object",
@@ -14440,7 +15753,14 @@
             "example": 251
           }
         },
-        "required": ["name", "email", "displayEmail", "timeZone", "absent", "id"]
+        "required": [
+          "name",
+          "email",
+          "displayEmail",
+          "timeZone",
+          "absent",
+          "id"
+        ]
       },
       "GetBookingAttendeesOutput_2024_08_13": {
         "type": "object",
@@ -14448,7 +15768,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "type": "array",
@@ -14457,7 +15780,10 @@
             }
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "GetBookingAttendeeOutput_2024_08_13": {
         "type": "object",
@@ -14465,13 +15791,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/BookingAttendeeWithId_2024_08_13"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "AddAttendeeInput_2024_08_13": {
         "type": "object",
@@ -14548,7 +15880,11 @@
             "example": "john.doe@example.com"
           }
         },
-        "required": ["name", "timeZone", "email"]
+        "required": [
+          "name",
+          "timeZone",
+          "email"
+        ]
       },
       "BookingAttendeeOutput_2024_08_13": {
         "type": "object",
@@ -14636,7 +15972,15 @@
             "example": 313
           }
         },
-        "required": ["name", "email", "displayEmail", "timeZone", "absent", "id", "bookingId"]
+        "required": [
+          "name",
+          "email",
+          "displayEmail",
+          "timeZone",
+          "absent",
+          "id",
+          "bookingId"
+        ]
       },
       "AddAttendeeOutput_2024_08_13": {
         "type": "object",
@@ -14644,13 +15988,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/BookingAttendeeOutput_2024_08_13"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "RemovedAttendeeOutput_2024_08_13": {
         "type": "object",
@@ -14681,7 +16031,13 @@
             "example": "America/New_York"
           }
         },
-        "required": ["id", "bookingId", "name", "email", "timeZone"]
+        "required": [
+          "id",
+          "bookingId",
+          "name",
+          "email",
+          "timeZone"
+        ]
       },
       "RemoveAttendeeOutput_2024_08_13": {
         "type": "object",
@@ -14689,13 +16045,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/RemovedAttendeeOutput_2024_08_13"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "Guest": {
         "type": "object",
@@ -14772,7 +16134,9 @@
             "default": "en"
           }
         },
-        "required": ["email"]
+        "required": [
+          "email"
+        ]
       },
       "AddGuestsInput_2024_08_13": {
         "type": "object",
@@ -14796,7 +16160,9 @@
             }
           }
         },
-        "required": ["guests"]
+        "required": [
+          "guests"
+        ]
       },
       "AddGuestsOutput_2024_08_13": {
         "type": "object",
@@ -14804,7 +16170,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "oneOf": [
@@ -14836,7 +16205,10 @@
             "description": "Booking data, which can be either a BookingOutput object, a RecurringBookingOutput object, or an array of RecurringBookingOutput objects"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "UpdateInputAddressLocation_2024_08_13": {
         "type": "object",
@@ -14851,7 +16223,10 @@
             "example": "123 Example St, City, Country"
           }
         },
-        "required": ["type", "address"]
+        "required": [
+          "type",
+          "address"
+        ]
       },
       "UpdateBookingInputAttendeeAddressLocation_2024_08_13": {
         "type": "object",
@@ -14866,7 +16241,10 @@
             "example": "123 Example St, City, Country"
           }
         },
-        "required": ["type", "address"]
+        "required": [
+          "type",
+          "address"
+        ]
       },
       "UpdateBookingInputAttendeeDefinedLocation_2024_08_13": {
         "type": "object",
@@ -14881,7 +16259,10 @@
             "example": "321 Example St, City, Country"
           }
         },
-        "required": ["type", "location"]
+        "required": [
+          "type",
+          "location"
+        ]
       },
       "UpdateBookingInputAttendeePhoneLocation_2024_08_13": {
         "type": "object",
@@ -14896,7 +16277,10 @@
             "example": "+37120993151"
           }
         },
-        "required": ["type", "phone"]
+        "required": [
+          "type",
+          "phone"
+        ]
       },
       "UpdateBookingInputLinkLocation_2024_08_13": {
         "type": "object",
@@ -14911,7 +16295,10 @@
             "example": "https://meet.google.com/txi-fein-xyz"
           }
         },
-        "required": ["type", "link"]
+        "required": [
+          "type",
+          "link"
+        ]
       },
       "UpdateBookingInputPhoneLocation_2024_08_13": {
         "type": "object",
@@ -14926,7 +16313,10 @@
             "example": "+37120993151"
           }
         },
-        "required": ["type", "phone"]
+        "required": [
+          "type",
+          "phone"
+        ]
       },
       "UpdateBookingInputIntegrationLocation_2024_08_13": {
         "type": "object",
@@ -14972,7 +16362,10 @@
             ]
           }
         },
-        "required": ["type", "integration"]
+        "required": [
+          "type",
+          "integration"
+        ]
       },
       "UpdateBookingLocationInput_2024_08_13": {
         "type": "object",
@@ -15011,7 +16404,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "oneOf": [
@@ -15043,7 +16439,10 @@
             "description": "Booking data, which can be either a BookingOutput object, a RecurringBookingOutput object, or an array of RecurringBookingOutput objects"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "ReserveSlotInput_2024_09_04": {
         "type": "object",
@@ -15069,7 +16468,10 @@
             "description": "ONLY for authenticated requests with api key, access token or OAuth credentials (ID + secret).\n      \n      For how many minutes the slot should be reserved - for this long time noone else can book this event type at `start` time. If not provided, defaults to 5 minutes."
           }
         },
-        "required": ["eventTypeId", "slotStart"]
+        "required": [
+          "eventTypeId",
+          "slotStart"
+        ]
       },
       "ReserveSlotOutput_2024_09_04": {
         "type": "object",
@@ -15126,13 +16528,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/ReserveSlotOutput_2024_09_04"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "GetReservedSlotOutput_2024_09_04": {
         "type": "object",
@@ -15140,7 +16548,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "nullable": true,
@@ -15151,7 +16562,10 @@
             ]
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "CreateWebhookInputDto": {
         "type": "object",
@@ -15212,10 +16626,16 @@
             "type": "string",
             "description": "The version of the webhook",
             "example": "2021-10-20",
-            "enum": ["2021-10-20"]
+            "enum": [
+              "2021-10-20"
+            ]
           }
         },
-        "required": ["active", "subscriberUrl", "triggers"]
+        "required": [
+          "active",
+          "subscriberUrl",
+          "triggers"
+        ]
       },
       "UserWebhookOutputDto": {
         "type": "object",
@@ -15269,7 +16689,14 @@
             "type": "string"
           }
         },
-        "required": ["payloadTemplate", "triggers", "userId", "id", "subscriberUrl", "active"]
+        "required": [
+          "payloadTemplate",
+          "triggers",
+          "userId",
+          "id",
+          "subscriberUrl",
+          "active"
+        ]
       },
       "UserWebhookOutputResponseDto": {
         "type": "object",
@@ -15277,13 +16704,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/UserWebhookOutputDto"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "UpdateWebhookInputDto": {
         "type": "object",
@@ -15344,7 +16777,9 @@
             "type": "string",
             "description": "The version of the webhook",
             "example": "2021-10-20",
-            "enum": ["2021-10-20"]
+            "enum": [
+              "2021-10-20"
+            ]
           }
         }
       },
@@ -15354,7 +16789,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "type": "array",
@@ -15363,7 +16801,10 @@
             }
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "EventTypeWebhookOutputDto": {
         "type": "object",
@@ -15417,7 +16858,14 @@
             "type": "string"
           }
         },
-        "required": ["payloadTemplate", "triggers", "eventTypeId", "id", "subscriberUrl", "active"]
+        "required": [
+          "payloadTemplate",
+          "triggers",
+          "eventTypeId",
+          "id",
+          "subscriberUrl",
+          "active"
+        ]
       },
       "EventTypeWebhookOutputResponseDto": {
         "type": "object",
@@ -15425,13 +16873,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/EventTypeWebhookOutputDto"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "EventTypeWebhooksOutputResponseDto": {
         "type": "object",
@@ -15439,7 +16893,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "type": "array",
@@ -15448,7 +16905,10 @@
             }
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "DeleteManyWebhooksOutputResponseDto": {
         "type": "object",
@@ -15456,13 +16916,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "type": "string"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "OAuthClientWebhookOutputDto": {
         "type": "object",
@@ -15516,7 +16982,14 @@
             "type": "string"
           }
         },
-        "required": ["payloadTemplate", "triggers", "oAuthClientId", "id", "subscriberUrl", "active"]
+        "required": [
+          "payloadTemplate",
+          "triggers",
+          "oAuthClientId",
+          "id",
+          "subscriberUrl",
+          "active"
+        ]
       },
       "OAuthClientWebhookOutputResponseDto": {
         "type": "object",
@@ -15524,13 +16997,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/OAuthClientWebhookOutputDto"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "OAuthClientWebhooksOutputResponseDto": {
         "type": "object",
@@ -15538,7 +17017,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "type": "array",
@@ -15547,7 +17029,10 @@
             }
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "DestinationCalendarsInputBodyDto": {
         "type": "object",
@@ -15556,7 +17041,11 @@
             "type": "string",
             "example": "apple_calendar",
             "description": "The calendar service you want to integrate, as returned by the /calendars endpoint",
-            "enum": ["apple_calendar", "google_calendar", "office365_calendar"]
+            "enum": [
+              "apple_calendar",
+              "google_calendar",
+              "office365_calendar"
+            ]
           },
           "externalId": {
             "type": "string",
@@ -15567,7 +17056,10 @@
             "type": "string"
           }
         },
-        "required": ["integration", "externalId"]
+        "required": [
+          "integration",
+          "externalId"
+        ]
       },
       "DestinationCalendarsOutputDto": {
         "type": "object",
@@ -15586,7 +17078,12 @@
             "nullable": true
           }
         },
-        "required": ["userId", "integration", "externalId", "credentialId"]
+        "required": [
+          "userId",
+          "integration",
+          "externalId",
+          "credentialId"
+        ]
       },
       "DestinationCalendarsOutputResponseDto": {
         "type": "object",
@@ -15594,13 +17091,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/DestinationCalendarsOutputDto"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "ConferencingAppsOutputDto": {
         "type": "object",
@@ -15625,20 +17128,30 @@
             "description": "Whether if the connection is working or not."
           }
         },
-        "required": ["id", "type", "userId"]
+        "required": [
+          "id",
+          "type",
+          "userId"
+        ]
       },
       "ConferencingAppOutputResponseDto": {
         "type": "object",
         "properties": {
           "status": {
             "type": "string",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/ConferencingAppsOutputDto"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "GetConferencingAppsOauthUrlResponseDto": {
         "type": "object",
@@ -15646,17 +17159,25 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           }
         },
-        "required": ["status"]
+        "required": [
+          "status"
+        ]
       },
       "ConferencingAppsOutputResponseDto": {
         "type": "object",
         "properties": {
           "status": {
             "type": "string",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "type": "array",
@@ -15665,7 +17186,10 @@
             }
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "SetDefaultConferencingAppOutputResponseDto": {
         "type": "object",
@@ -15673,10 +17197,15 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           }
         },
-        "required": ["status"]
+        "required": [
+          "status"
+        ]
       },
       "DefaultConferencingAppsOutputDto": {
         "type": "object",
@@ -15695,13 +17224,18 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/DefaultConferencingAppsOutputDto"
           }
         },
-        "required": ["status"]
+        "required": [
+          "status"
+        ]
       },
       "DisconnectConferencingAppOutputResponseDto": {
         "type": "object",
@@ -15709,10 +17243,15 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           }
         },
-        "required": ["status"]
+        "required": [
+          "status"
+        ]
       },
       "CalendarConnectionItem": {
         "type": "object",
@@ -15724,7 +17263,11 @@
           },
           "type": {
             "type": "string",
-            "enum": ["google", "office365", "apple"],
+            "enum": [
+              "google",
+              "office365",
+              "apple"
+            ],
             "description": "Calendar provider type",
             "example": "google"
           },
@@ -15735,7 +17278,10 @@
             "example": "user@gmail.com"
           }
         },
-        "required": ["connectionId", "type"]
+        "required": [
+          "connectionId",
+          "type"
+        ]
       },
       "ListConnectionsData": {
         "type": "object",
@@ -15747,7 +17293,9 @@
             }
           }
         },
-        "required": ["connections"]
+        "required": [
+          "connections"
+        ]
       },
       "ListConnectionsOutput": {
         "type": "object",
@@ -15755,13 +17303,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/ListConnectionsData"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "CalendarEventVideoLocation": {
         "type": "object",
@@ -15769,7 +17323,9 @@
           "type": {
             "type": "string",
             "default": "video",
-            "enum": ["video"],
+            "enum": [
+              "video"
+            ],
             "description": "Indicates this is a video conference location"
           },
           "url": {
@@ -15797,7 +17353,10 @@
             "description": "Access code required to join the conference"
           }
         },
-        "required": ["type", "url"]
+        "required": [
+          "type",
+          "url"
+        ]
       },
       "CalendarEventPhoneLocation": {
         "type": "object",
@@ -15805,7 +17364,9 @@
           "type": {
             "type": "string",
             "default": "phone",
-            "enum": ["phone"],
+            "enum": [
+              "phone"
+            ],
             "description": "Indicates this is a phone conference location"
           },
           "url": {
@@ -15838,7 +17399,10 @@
             "description": "Country/region code for the phone number"
           }
         },
-        "required": ["type", "url"]
+        "required": [
+          "type",
+          "url"
+        ]
       },
       "CalendarEventSipLocation": {
         "type": "object",
@@ -15846,7 +17410,9 @@
           "type": {
             "type": "string",
             "default": "sip",
-            "enum": ["sip"],
+            "enum": [
+              "sip"
+            ],
             "description": "Indicates this is a SIP (Session Initiation Protocol) conference location"
           },
           "url": {
@@ -15869,7 +17435,10 @@
             "description": "Password required for the SIP conference"
           }
         },
-        "required": ["type", "url"]
+        "required": [
+          "type",
+          "url"
+        ]
       },
       "CalendarEventMoreLocation": {
         "type": "object",
@@ -15877,7 +17446,9 @@
           "type": {
             "type": "string",
             "default": "more",
-            "enum": ["more"],
+            "enum": [
+              "more"
+            ],
             "description": "Indicates this is an additional conference location type"
           },
           "url": {
@@ -15890,12 +17461,20 @@
             "description": "Display name for this location"
           }
         },
-        "required": ["type", "url"]
+        "required": [
+          "type",
+          "url"
+        ]
       },
       "CalendarEventResponseStatus": {
         "type": "string",
         "description": "Response status of the attendee",
-        "enum": ["accepted", "pending", "declined", "needsAction"]
+        "enum": [
+          "accepted",
+          "pending",
+          "declined",
+          "needsAction"
+        ]
       },
       "CalendarEventAttendee": {
         "type": "object",
@@ -15929,12 +17508,19 @@
             "description": "Indicates if this attendee is the host"
           }
         },
-        "required": ["email"]
+        "required": [
+          "email"
+        ]
       },
       "CalendarEventStatus": {
         "type": "string",
         "description": "Status of the event (accepted, pending, declined, cancelled)",
-        "enum": ["accepted", "pending", "declined", "cancelled"]
+        "enum": [
+          "accepted",
+          "pending",
+          "declined",
+          "cancelled"
+        ]
       },
       "CalendarEventHost": {
         "type": "object",
@@ -15954,7 +17540,9 @@
             "$ref": "#/components/schemas/CalendarEventResponseStatus"
           }
         },
-        "required": ["email"]
+        "required": [
+          "email"
+        ]
       },
       "calendarEventOwner": {
         "type": "object",
@@ -15969,12 +17557,18 @@
             "description": "Display name of the event host"
           }
         },
-        "required": ["email"]
+        "required": [
+          "email"
+        ]
       },
       "CalendarSource": {
         "type": "string",
         "description": "Calendar integration source (e.g., Google Calendar, Office 365, Apple Calendar). Currently only Google Calendar is supported.",
-        "enum": ["google", "office365", "apple"]
+        "enum": [
+          "google",
+          "office365",
+          "apple"
+        ]
       },
       "UnifiedCalendarEventOutput": {
         "type": "object",
@@ -16077,7 +17671,13 @@
             "$ref": "#/components/schemas/CalendarSource"
           }
         },
-        "required": ["start", "end", "id", "title", "source"]
+        "required": [
+          "start",
+          "end",
+          "id",
+          "title",
+          "source"
+        ]
       },
       "ListUnifiedCalendarEventsOutput": {
         "type": "object",
@@ -16085,7 +17685,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "type": "array",
@@ -16094,7 +17697,10 @@
             }
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "CreateEventDateTimeWithZone": {
         "type": "object",
@@ -16109,7 +17715,10 @@
             "description": "IANA time zone (e.g. America/New_York)"
           }
         },
-        "required": ["time", "timeZone"]
+        "required": [
+          "time",
+          "timeZone"
+        ]
       },
       "CreateEventAttendee": {
         "type": "object",
@@ -16123,7 +17732,9 @@
             "description": "Display name of the attendee"
           }
         },
-        "required": ["email"]
+        "required": [
+          "email"
+        ]
       },
       "CreateUnifiedCalendarEventInput": {
         "type": "object",
@@ -16161,7 +17772,11 @@
             }
           }
         },
-        "required": ["title", "start", "end"]
+        "required": [
+          "title",
+          "start",
+          "end"
+        ]
       },
       "GetUnifiedCalendarEventOutput": {
         "type": "object",
@@ -16169,13 +17784,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/UnifiedCalendarEventOutput"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "UpdateCalendarEventAttendee": {
         "type": "object",
@@ -16271,7 +17892,9 @@
             "example": "acme@example.com"
           }
         },
-        "required": ["email"]
+        "required": [
+          "email"
+        ]
       },
       "RequestEmailVerificationOutput": {
         "type": "object",
@@ -16279,10 +17902,15 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           }
         },
-        "required": ["status"]
+        "required": [
+          "status"
+        ]
       },
       "RequestPhoneVerificationInput": {
         "type": "object",
@@ -16293,7 +17921,9 @@
             "example": "+372 5555 6666"
           }
         },
-        "required": ["phone"]
+        "required": [
+          "phone"
+        ]
       },
       "RequestPhoneVerificationOutput": {
         "type": "object",
@@ -16301,10 +17931,15 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           }
         },
-        "required": ["status"]
+        "required": [
+          "status"
+        ]
       },
       "VerifyEmailInput": {
         "type": "object",
@@ -16320,7 +17955,10 @@
             "example": "1ABG2C"
           }
         },
-        "required": ["email", "code"]
+        "required": [
+          "email",
+          "code"
+        ]
       },
       "UserVerifiedEmailOutputData": {
         "type": "object",
@@ -16342,7 +17980,11 @@
             "example": 45
           }
         },
-        "required": ["id", "email", "userId"]
+        "required": [
+          "id",
+          "email",
+          "userId"
+        ]
       },
       "UserVerifiedEmailOutput": {
         "type": "object",
@@ -16350,13 +17992,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/UserVerifiedEmailOutputData"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "VerifyPhoneInput": {
         "type": "object",
@@ -16372,7 +18020,10 @@
             "example": "1ABG2C"
           }
         },
-        "required": ["phone", "code"]
+        "required": [
+          "phone",
+          "code"
+        ]
       },
       "UserVerifiedPhoneOutputData": {
         "type": "object",
@@ -16394,7 +18045,11 @@
             "example": 45
           }
         },
-        "required": ["id", "phoneNumber", "userId"]
+        "required": [
+          "id",
+          "phoneNumber",
+          "userId"
+        ]
       },
       "UserVerifiedPhoneOutput": {
         "type": "object",
@@ -16402,13 +18057,19 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "$ref": "#/components/schemas/UserVerifiedPhoneOutputData"
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "UserVerifiedEmailsOutput": {
         "type": "object",
@@ -16416,7 +18077,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "type": "array",
@@ -16425,7 +18089,10 @@
             }
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       },
       "UserVerifiedPhonesOutput": {
         "type": "object",
@@ -16433,7 +18100,10 @@
           "status": {
             "type": "string",
             "example": "success",
-            "enum": ["success", "error"]
+            "enum": [
+              "success",
+              "error"
+            ]
           },
           "data": {
             "type": "array",
@@ -16442,7 +18112,10 @@
             }
           }
         },
-        "required": ["status", "data"]
+        "required": [
+          "status",
+          "data"
+        ]
       }
     }
   }

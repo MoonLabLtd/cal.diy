@@ -556,7 +556,7 @@ describe("Event types Endpoints", () => {
         bookingRequiresAuthentication: true,
         disableCancelling: { disabled: true },
         disableRescheduling: { disabled: true },
-        calVideoSettings: { sendTranscriptionEmails: true },
+        calVideoSettings: { disableRecordingForOrganizer: true },
         interfaceLanguage: "en",
         allowReschedulingPastBookings: true,
         allowReschedulingCancelledBookings: true,
@@ -638,7 +638,7 @@ describe("Event types Endpoints", () => {
           expect(createdEventType.bookingUrl).toContain(`/${user.username}/${body.slug}`);
           expect(createdEventType.disableCancelling).toEqual({ disabled: true });
           expect(createdEventType.disableRescheduling).toEqual({ disabled: true });
-          expect(createdEventType.calVideoSettings?.sendTranscriptionEmails).toEqual(true);
+          expect(createdEventType.calVideoSettings?.disableRecordingForOrganizer).toEqual(true);
           expect(createdEventType.interfaceLanguage).toEqual(body.interfaceLanguage);
           expect(createdEventType.allowReschedulingPastBookings).toEqual(body.allowReschedulingPastBookings);
           expect(createdEventType.allowReschedulingCancelledBookings).toEqual(
@@ -735,8 +735,8 @@ describe("Event types Endpoints", () => {
       expect(fetchedEventType?.bookingUrl).toContain(`/${user.username}/${eventType.slug}`);
       expect(fetchedEventType?.disableCancelling).toEqual(eventType.disableCancelling);
       expect(fetchedEventType?.disableRescheduling).toEqual(eventType.disableRescheduling);
-      expect(fetchedEventType?.calVideoSettings?.sendTranscriptionEmails).toEqual(
-        eventType.calVideoSettings?.sendTranscriptionEmails
+      expect(fetchedEventType?.calVideoSettings?.disableRecordingForOrganizer).toEqual(
+        eventType.calVideoSettings?.disableRecordingForOrganizer
       );
       expect(fetchedEventType?.interfaceLanguage).toEqual(eventType.interfaceLanguage);
       expect(fetchedEventType?.allowReschedulingPastBookings).toEqual(
@@ -877,8 +877,8 @@ describe("Event types Endpoints", () => {
       expect(fetchedEventType?.hidden).toEqual(false);
       expect(fetchedEventType?.disableCancelling).toEqual(eventType.disableCancelling);
       expect(fetchedEventType?.disableRescheduling).toEqual(eventType.disableRescheduling);
-      expect(fetchedEventType?.calVideoSettings?.sendTranscriptionEmails).toEqual(
-        eventType.calVideoSettings?.sendTranscriptionEmails
+      expect(fetchedEventType?.calVideoSettings?.disableRecordingForOrganizer).toEqual(
+        eventType.calVideoSettings?.disableRecordingForOrganizer
       );
       expect(fetchedEventType?.interfaceLanguage).toEqual(eventType.interfaceLanguage);
       expect(fetchedEventType?.allowReschedulingPastBookings).toEqual(
@@ -1275,7 +1275,6 @@ describe("Event types Endpoints", () => {
           enableAutomaticTranscription: true,
           disableTranscriptionForGuests: true,
           disableTranscriptionForOrganizer: true,
-          sendTranscriptionEmails: false,
         },
         bookingFields: [
           nameBookingField,
@@ -1449,7 +1448,7 @@ describe("Event types Endpoints", () => {
           expect(updatedEventType.bookingRequiresAuthentication).toEqual(false);
           expect(updatedEventType.disableCancelling).toEqual({ disabled: false });
           expect(updatedEventType.disableRescheduling).toEqual({ disabled: false, minutesBefore: 60 });
-          expect(updatedEventType.calVideoSettings?.sendTranscriptionEmails).toEqual(false);
+          expect(updatedEventType.calVideoSettings?.disableRecordingForOrganizer).toEqual(true);
           expect(updatedEventType.interfaceLanguage).toEqual(body.interfaceLanguage);
           expect(updatedEventType.allowReschedulingPastBookings).toEqual(body.allowReschedulingPastBookings);
           expect(updatedEventType.allowReschedulingCancelledBookings).toEqual(
