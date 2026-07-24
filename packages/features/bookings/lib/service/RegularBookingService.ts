@@ -1393,6 +1393,7 @@ async function handler(
       customReplyToEmail: eventType.customReplyToEmail,
       disableRescheduling: eventType.disableRescheduling ?? false,
       disableCancelling: eventType.disableCancelling ?? false,
+      eventTypeColor: eventType.eventTypeColor as { lightEventTypeColor: string; darkEventTypeColor: string } | null,
     })
     .withMetadataAndResponses({
       additionalNotes,
