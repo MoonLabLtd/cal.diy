@@ -186,6 +186,7 @@ export class CalendarEventBuilder {
         customReplyToEmail: eventType.customReplyToEmail,
         disableRescheduling: eventType.disableRescheduling ?? false,
         disableCancelling: eventType.disableCancelling ?? false,
+        eventTypeColor: eventType.eventTypeColor as { lightEventTypeColor: string; darkEventTypeColor: string } | null,
       })
       .withMetadataAndResponses({
         additionalNotes,
@@ -317,6 +318,7 @@ export class CalendarEventBuilder {
     customReplyToEmail?: string | null;
     disableRescheduling?: boolean;
     disableCancelling?: boolean;
+    eventTypeColor?: { lightEventTypeColor: string; darkEventTypeColor: string } | null;
   }) {
     this.event = {
       ...this.event,
@@ -333,6 +335,7 @@ export class CalendarEventBuilder {
       customReplyToEmail: eventType.customReplyToEmail,
       disableRescheduling: eventType.disableRescheduling ?? false,
       disableCancelling: eventType.disableCancelling ?? false,
+      eventTypeColor: eventType.eventTypeColor,
     };
     return this;
   }

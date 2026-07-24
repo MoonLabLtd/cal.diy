@@ -25,6 +25,7 @@ import { RRule } from "rrule";
 
 import { AxiosLikeResponseToFetchResponse } from "../../_utils/oauth/AxiosLikeResponseToFetchResponse";
 import { CalendarAuth } from "./CalendarAuth";
+import { mapEventTypeColorToGoogleCalendarColorId } from "./colorMapping";
 
 type FreeBusyArgs = { timeMin: string; timeMax: string; items: { id: string }[] };
 
@@ -202,6 +203,13 @@ class GoogleCalendarService implements Calendar {
       guestsCanSeeOtherGuests: calEvent.seatsPerTimeSlot ? calEvent.seatsShowAttendees : true,
       iCalUID: calEvent.iCalUID,
     };
+
+    // Map event type color to Google Calendar colorId
+    const colorId = mapEventTypeColorToGoogleCalendarColorId(calEvent.eventTypeColor);
+    if (colorId) {
+      payload.colorId = colorId;
+    }
+
     if (calEvent.hideCalendarEventDetails) {
       payload.visibility = "private";
     }
@@ -380,6 +388,12 @@ class GoogleCalendarService implements Calendar {
       reminders: this.getReminders(customReminderMinutes),
       guestsCanSeeOtherGuests: event.seatsPerTimeSlot ? event.seatsShowAttendees : true,
     };
+
+    // Map event type color to Google Calendar colorId
+    const colorId = mapEventTypeColorToGoogleCalendarColorId(event.eventTypeColor);
+    if (colorId) {
+      payload.colorId = colorId;
+    }
 
     if (event.location) {
       payload["location"] = getLocation({
