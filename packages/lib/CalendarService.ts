@@ -653,7 +653,7 @@ export default abstract class BaseCalendarService implements Calendar {
   };
 
   async getAvailability(params: GetAvailabilityParams): Promise<EventBusyDate[]> {
-    const { dateFrom, dateTo, selectedCalendars } = params;
+    const { dateFrom, dateTo, selectedCalendars, ignoreAllDayEvents } = params;
     const startISOString = new Date(dateFrom).toISOString();
 
     const objects = await this.fetchObjectsWithOptionalExpand({
@@ -683,6 +683,14 @@ export default abstract class BaseCalendarService implements Calendar {
         if (vevent?.getFirstPropertyValue("transp") === "TRANSPARENT") return;
 
         const event = new ICAL.Event(vevent);
+
+        // Check if this is an all-day event (DATE type instead of DATETIME)
+        // In ICAL.js, all-day events have isDate property set to true
+        const isAllDayEvent = event.startDate?.isDate === true;
+
+        // Filter out all-day events if the setting is enabled
+        if (ignoreAllDayEvents && isAllDayEvent) return;
+
         const dtstartProperty = vevent.getFirstProperty("dtstart");
         const tzidFromDtstart = dtstartProperty ? (dtstartProperty as any).jCal[1].tzid : undefined;
         const dtstart: { [key: string]: string } | undefined = vevent?.getFirstPropertyValue("dtstart");

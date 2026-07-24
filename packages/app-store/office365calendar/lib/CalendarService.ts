@@ -51,6 +51,7 @@ interface BodyValue {
   end: { dateTime: string };
   evt: { showAs: string };
   start: { dateTime: string };
+  isAllDay?: boolean;
 }
 
 class Office365CalendarService implements Calendar {
@@ -366,7 +367,7 @@ class Office365CalendarService implements Calendar {
   }
 
   async getAvailability(params: GetAvailabilityParams): Promise<EventBusyDate[]> {
-    const { dateFrom, dateTo, selectedCalendars } = params;
+    const { dateFrom, dateTo, selectedCalendars, ignoreAllDayEvents } = params;
     const dateFromParsed = new Date(dateFrom);
     const dateToParsed = new Date(dateTo);
 
@@ -376,7 +377,8 @@ class Office365CalendarService implements Calendar {
 
     // Request maximum page size (999) to minimize pagination rounds
     // Microsoft Graph allows up to 999 items per page for calendarView
-    const calendarSelectParams = "$select=showAs,start,end&$top=999";
+    // Include isAllDay property to filter all-day events if needed
+    const calendarSelectParams = "$select=showAs,start,end,isAllDay&$top=999";
 
     try {
       const selectedCalendarIds = selectedCalendars.reduce((calendarIds, calendar) => {
@@ -419,7 +421,7 @@ class Office365CalendarService implements Calendar {
       // Recursively fetch nextLink responses
       alreadySuccessResponse = await this.fetchResponsesWithNextLink(responseBatchApi.responses);
 
-      return alreadySuccessResponse ? this.processBusyTimes(alreadySuccessResponse) : [];
+      return alreadySuccessResponse ? this.processBusyTimes(alreadySuccessResponse, ignoreAllDayEvents) : [];
     } catch {
       return Promise.reject([]);
     }
@@ -691,13 +693,15 @@ class Office365CalendarService implements Calendar {
     return !!foundRetry;
   };
 
-  private processBusyTimes = (responses: ISettledResponse[]) => {
+  private processBusyTimes = (responses: ISettledResponse[], ignoreAllDayEvents?: boolean) => {
     return responses.reduce(
       (acc: BufferedBusyTime[], subResponse: { body: { value?: BodyValue[]; error?: Error[] } }) => {
         if (!subResponse.body?.value) return acc;
         return acc.concat(
           subResponse.body.value.reduce((acc: BufferedBusyTime[], evt: BodyValue) => {
             if (evt.showAs === "free" || evt.showAs === "workingElsewhere") return acc;
+            // Filter out all-day events if the setting is enabled
+            if (ignoreAllDayEvents && evt.isAllDay) return acc;
             return acc.concat({
               start: `${evt.start.dateTime}Z`,
               end: `${evt.end.dateTime}Z`,

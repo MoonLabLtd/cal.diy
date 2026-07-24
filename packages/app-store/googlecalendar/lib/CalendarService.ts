@@ -25,6 +25,7 @@ import { RRule } from "rrule";
 
 import { AxiosLikeResponseToFetchResponse } from "../../_utils/oauth/AxiosLikeResponseToFetchResponse";
 import { CalendarAuth } from "./CalendarAuth";
+import { mapEventTypeColorToGoogleCalendarColorId } from "./colorMapping";
 
 type FreeBusyArgs = { timeMin: string; timeMax: string; items: { id: string }[] };
 
@@ -201,6 +202,7 @@ class GoogleCalendarService implements Calendar {
       reminders: this.getReminders(customReminderMinutes),
       guestsCanSeeOtherGuests: calEvent.seatsPerTimeSlot ? calEvent.seatsShowAttendees : true,
       iCalUID: calEvent.iCalUID,
+      colorId: mapEventTypeColorToGoogleCalendarColorId(calEvent.eventTypeColor),
     };
     if (calEvent.hideCalendarEventDetails) {
       payload.visibility = "private";
@@ -379,6 +381,7 @@ class GoogleCalendarService implements Calendar {
       attendees: this.getAttendees({ event, hostExternalCalendarId: externalCalendarId }),
       reminders: this.getReminders(customReminderMinutes),
       guestsCanSeeOtherGuests: event.seatsPerTimeSlot ? event.seatsShowAttendees : true,
+      colorId: mapEventTypeColorToGoogleCalendarColorId(event.eventTypeColor),
     };
 
     if (event.location) {
@@ -701,7 +704,7 @@ class GoogleCalendarService implements Calendar {
   }
 
   async getAvailability(params: GetAvailabilityParams): Promise<EventBusyDate[]> {
-    const { dateFrom, dateTo, selectedCalendars, fallbackToPrimary } = params;
+    const { dateFrom, dateTo, selectedCalendars, fallbackToPrimary, ignoreAllDayEvents } = params;
     this.log.debug("Getting availability", safeStringify({ dateFrom, dateTo, selectedCalendars }));
 
     const selectedCalendarIds = selectedCalendars
@@ -715,7 +718,14 @@ class GoogleCalendarService implements Calendar {
 
     try {
       const calendarIds = await this.getCalendarIds(selectedCalendarIds, fallbackToPrimary);
-      return await this.fetchAvailabilityData(calendarIds, dateFrom, dateTo);
+      const busyTimes = await this.fetchAvailabilityData(calendarIds, dateFrom, dateTo);
+
+      // Filter out all-day events if the setting is enabled
+      if (ignoreAllDayEvents && busyTimes.length > 0) {
+        return await this.filterAllDayEvents(busyTimes, calendarIds, dateFrom, dateTo);
+      }
+
+      return busyTimes;
     } catch (error) {
       this.log.error(
         "There was an error getting availability from google calendar: ",
@@ -723,6 +733,75 @@ class GoogleCalendarService implements Calendar {
       );
       throw error;
     }
+  }
+
+  /**
+   * Filters out all-day events from busy times by fetching event details
+   * Google's FreeBusy API doesn't expose all-day event information, so we need to fetch events separately
+   */
+  private async filterAllDayEvents(
+    busyTimes: EventBusyDate[],
+    calendarIds: string[],
+    dateFrom: string,
+    dateTo: string
+  ): Promise<EventBusyDate[]> {
+    const calendar = await this.authedCalendar();
+    const allDayEventRanges: Array<{ start: Date; end: Date }> = [];
+
+    // Fetch events from all calendars to detect all-day events
+    for (const calendarId of calendarIds) {
+      try {
+        const events = await calendar.events.list({
+          calendarId,
+          timeMin: dateFrom,
+          timeMax: dateTo,
+          singleEvents: true,
+          fields: "items(start,date,end,transparency)",
+        });
+
+        if (events.data.items) {
+          for (const event of events.data.items) {
+            // Check if it's an all-day event (has date field instead of dateTime)
+            if (event.start?.date && event.end?.date) {
+              // Check if it's marked as transparent (free)
+              const isTransparent = event.transparency === "transparent";
+
+              // Only filter if it's NOT transparent (i.e., it's blocking)
+              // Transparent all-day events are already not blocking
+              if (!isTransparent) {
+                const startDate = new Date(event.start.date);
+                const endDate = new Date(event.end.date);
+                allDayEventRanges.push({ start: startDate, end: endDate });
+              }
+            }
+          }
+        }
+      } catch (error) {
+        this.log.warn("Error fetching events for all-day filtering", safeStringify({ calendarId, error }));
+        // Continue with other calendars even if one fails
+      }
+    }
+
+    // If no all-day events found, return all busy times
+    if (allDayEventRanges.length === 0) {
+      return busyTimes;
+    }
+
+    // Filter out busy times that overlap with all-day events
+    return busyTimes.filter((busyTime) => {
+      const busyStart = new Date(busyTime.start);
+      const busyEnd = new Date(busyTime.end);
+
+      // Check if this busy time overlaps with any all-day event
+      for (const allDayRange of allDayEventRanges) {
+        // Check if the busy time is entirely within the all-day event range
+        if (busyStart >= allDayRange.start && busyEnd <= allDayRange.end) {
+          return false; // Filter out this busy time
+        }
+      }
+
+      return true; // Keep this busy time
+    });
   }
 
   async listCalendars(): Promise<IntegrationCalendar[]> {

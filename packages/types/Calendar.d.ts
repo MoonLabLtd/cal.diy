@@ -209,6 +209,7 @@ export interface CalendarEvent {
   hideOrganizerEmail?: boolean;
   disableCancelling?: boolean;
   disableRescheduling?: boolean;
+  eventTypeColor?: { lightEventTypeColor: string; darkEventTypeColor: string } | null;
 
   // It has responses to all the fields(system + user)
   responses?: CalEventResponses | null;
@@ -280,6 +281,7 @@ export interface GetAvailabilityParams {
   selectedCalendars: IntegrationCalendar[];
   mode: CalendarFetchMode;
   fallbackToPrimary?: boolean;
+  ignoreAllDayEvents?: boolean;
 }
 
 /**
