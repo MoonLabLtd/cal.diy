@@ -676,16 +676,6 @@ export class InputEventTypesService_2024_06_14 {
       return {};
     }
 
-    // Extract sendTranscriptionEmails from calVideoSettings and map to canSendCalVideoTranscriptionEmails
-    const { sendTranscriptionEmails, ...restCalVideoSettings } = calVideoSettings;
-
-    const hasOtherSettings = Object.keys(restCalVideoSettings).length > 0;
-
-    return {
-      ...(hasOtherSettings ? { calVideoSettings: restCalVideoSettings } : {}),
-      ...(sendTranscriptionEmails !== undefined
-        ? { canSendCalVideoTranscriptionEmails: sendTranscriptionEmails }
-        : {}),
-    };
+    return { calVideoSettings };
   }
 }
