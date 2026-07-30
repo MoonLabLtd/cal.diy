@@ -22,7 +22,14 @@ const getNavigationItems = (): NavigationItemType[] => [
     href: "/bookings/upcoming",
     icon: "calendar",
     badge: <UnconfirmedBookingBadge />,
-    isCurrent: ({ pathname }) => pathname?.startsWith("/bookings") ?? false,
+    isCurrent: ({ pathname }) =>
+      (pathname?.startsWith("/bookings") ?? false) && !(pathname?.startsWith("/bookings/clients") ?? false),
+  },
+  {
+    name: "clients",
+    href: "/bookings/clients",
+    icon: "users",
+    isCurrent: ({ pathname }) => pathname?.startsWith("/bookings/clients") ?? false,
   },
   {
     name: "availability",
