@@ -1,7 +1,6 @@
-import { useSearchParams, usePathname } from "next/navigation";
-import { useMemo } from "react";
-
 import { useLocale } from "@calcom/lib/hooks/useLocale";
+import { usePathname, useSearchParams } from "next/navigation";
+import { useMemo } from "react";
 
 export function useBookingStatusTab() {
   const { t } = useLocale();
@@ -41,6 +40,12 @@ export function useBookingStatusTab() {
         label: "cancelled",
         path: "/bookings/cancelled",
         dataTestId: "cancelled",
+      },
+      {
+        value: "clients",
+        label: "clients",
+        path: "/bookings/clients",
+        dataTestId: "clients",
       },
     ];
 
