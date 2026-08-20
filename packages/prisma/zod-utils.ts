@@ -143,7 +143,18 @@ export type BookerLayoutSettings = z.infer<typeof bookerLayouts>;
 
 export const RequiresConfirmationThresholdUnits: z.ZodType<UnitTypeLongPlural> = z.enum(["hours", "minutes"]);
 
+/**
+ * Per-event-type override for how all-day events on connected calendars affect availability.
+ * - "global": inherit the user-level setting (Settings → Calendars)
+ * - "ignore": always skip all-day events for conflict checks regardless of the global setting
+ * - "include": always treat all-day events as blocking regardless of the global setting
+ */
+export const ignoreAllDayEventsOverrideSchema = z.enum(["global", "ignore", "include"]);
+
+export type IgnoreAllDayEventsOverride = z.infer<typeof ignoreAllDayEventsOverrideSchema>;
+
 const _eventTypeMetaDataSchemaWithoutApps = z.object({
+  ignoreAllDayEvents: ignoreAllDayEventsOverrideSchema.optional(),
   smartContractAddress: z.string().optional(),
   blockchainId: z.number().optional(),
   multipleDuration: z.number().array().optional(),
@@ -397,6 +408,11 @@ export const userMetadata = z
         revertTime: z.string().optional(),
       })
       .optional(),
+    /**
+     * Global default (Settings → Calendars) for whether all-day events block
+     * bookable availability. Applies uniformly to all connected calendars.
+     */
+    ignoreAllDayEvents: z.boolean().optional(),
   })
   .nullable();
 

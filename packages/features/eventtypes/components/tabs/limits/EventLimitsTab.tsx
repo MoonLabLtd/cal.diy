@@ -38,6 +38,7 @@ import { useEffect, useState } from "react";
 import type { UseFormRegisterReturn, UseFormReturn } from "react-hook-form";
 import { Controller, useFormContext } from "react-hook-form";
 import type { SingleValue } from "react-select";
+import IgnoreAllDayEventsOverrideController from "./IgnoreAllDayEventsOverrideController";
 import MaxActiveBookingsPerBookerController from "./MaxActiveBookingsPerBookerController";
 
 type IPeriodType = (typeof PeriodType)[keyof typeof PeriodType];
@@ -645,6 +646,7 @@ export const EventLimitsTab = ({ eventType, customClassNames }: EventLimitsTabPr
           </div>
         </div>
       </div>
+      <IgnoreAllDayEventsOverrideController />
       <Controller
         name="bookingLimits"
         render={({ field: { value } }) => {

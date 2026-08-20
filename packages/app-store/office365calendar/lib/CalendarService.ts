@@ -51,6 +51,7 @@ interface BodyValue {
   end: { dateTime: string };
   evt: { showAs: string };
   start: { dateTime: string };
+  isAllDay?: boolean;
 }
 
 class Office365CalendarService implements Calendar {
@@ -376,7 +377,9 @@ class Office365CalendarService implements Calendar {
 
     // Request maximum page size (999) to minimize pagination rounds
     // Microsoft Graph allows up to 999 items per page for calendarView
-    const calendarSelectParams = "$select=showAs,start,end&$top=999";
+    // `isAllDay` is needed so all-day events can be identified by the
+    // "Ignore all-day events" availability policy.
+    const calendarSelectParams = "$select=showAs,start,end,isAllDay&$top=999";
 
     try {
       const selectedCalendarIds = selectedCalendars.reduce((calendarIds, calendar) => {
@@ -701,6 +704,7 @@ class Office365CalendarService implements Calendar {
             return acc.concat({
               start: `${evt.start.dateTime}Z`,
               end: `${evt.end.dateTime}Z`,
+              isAllDay: evt.isAllDay ?? false,
             });
           }, [])
         );

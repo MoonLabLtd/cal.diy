@@ -18,6 +18,7 @@ import SubHeadingTitleWithConnections from "@components/integrations/SubHeadingT
 import useRouterQuery from "@lib/hooks/useRouterQuery";
 import { QueryCell } from "@lib/QueryCell";
 import { Suspense, useEffect } from "react";
+import { GlobalIgnoreAllDayEventsSettings } from "@calcom/web/modules/calendars/components/GlobalIgnoreAllDayEventsSettings";
 import { DestinationCalendarSettingsWebWrapper } from "./DestinationCalendarSettingsWebWrapper";
 
 type CalendarListContainerProps = {
@@ -134,6 +135,7 @@ export function CalendarListContainer({
       headingContent = (
         <>
           <DestinationCalendarSettingsWebWrapper connectedCalendars={data} />
+          <GlobalIgnoreAllDayEventsSettings />
           <Suspense fallback={<SkeletonLoader />}>
             <SelectedCalendarsSettingsWebWrapper
               onChanged={onChanged}

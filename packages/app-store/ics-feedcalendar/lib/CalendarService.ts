@@ -145,7 +145,7 @@ class ICSFeedCalendarService implements Calendar {
     const userId = this.getUserId(selectedCalendars);
     // we use the userId from selectedCalendars to fetch the user's timeZone from the database primarily for all-day events without any timezone information
     const userTimeZone = userId ? await this.getUserTimezoneFromDB(userId) : "Europe/London";
-    const events: { start: string; end: string; title: string }[] = [];
+    const events: { start: string; end: string; title: string; isAllDay?: boolean }[] = [];
 
     calendars.forEach(({ vcalendar }) => {
       const vevents = vcalendar.getAllSubcomponents("vevent");
@@ -162,6 +162,10 @@ class ICSFeedCalendarService implements Calendar {
         const dtstartProperty = vevent.getFirstProperty("dtstart");
         // eslint-disable-next-line @typescript-eslint/no-explicit-any
         const tzidFromDtstart = dtstartProperty ? (dtstartProperty as any).jCal[1].tzid : undefined;
+
+        // All-day events are date-only (DTSTART;VALUE=DATE / ICAL date-only start).
+        // Detection ignores the event's transparency / Free-Busy value entirely.
+        const isAllDay = !!event.startDate?.isDate;
 
         const dtstart: { [key: string]: string } | undefined = vevent?.getFirstPropertyValue("dtstart");
         const timezone = dtstart ? dtstart["timezone"] : undefined;
@@ -265,6 +269,7 @@ class ICSFeedCalendarService implements Calendar {
                 start: currentStart.toISOString(),
                 end: dayjs(currentEvent.endDate.toJSDate()).toISOString(),
                 title,
+                isAllDay,
               });
             }
           }
@@ -286,6 +291,7 @@ class ICSFeedCalendarService implements Calendar {
           start: finalStartISO,
           end: finalEndISO,
           title,
+          isAllDay,
         });
       });
     });

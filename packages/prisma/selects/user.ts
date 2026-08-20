@@ -10,6 +10,8 @@ export const availabilityUserSelect = {
   timeFormat: true,
   defaultScheduleId: true,
   isPlatformManaged: true,
+  // Used by availability checks to resolve the "Ignore all-day events" global default.
+  metadata: true,
   // Relationships
   schedules: {
     select: {
@@ -50,7 +52,6 @@ export const userSelect = {
   theme: true,
   brandColor: true,
   darkBrandColor: true,
-  metadata: true,
   locked: true,
   ...availabilityUserSelect,
 } satisfies Prisma.UserSelect;

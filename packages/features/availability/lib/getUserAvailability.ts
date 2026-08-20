@@ -31,18 +31,20 @@ import type {
   OutOfOfficeEntry,
   OutOfOfficeReason,
   EventType as PrismaEventType,
+  Prisma,
   SelectedCalendar,
   TravelSchedule,
   User,
 } from "@calcom/prisma/client";
 import { SchedulingType } from "@calcom/prisma/enums";
-import { EventTypeMetaDataSchema } from "@calcom/prisma/zod-utils";
+import { EventTypeMetaDataSchema, userMetadata } from "@calcom/prisma/zod-utils";
 import type { CalendarFetchMode, EventBusyDetails, IntervalLimitUnit } from "@calcom/types/Calendar";
 import type { CredentialForCalendarService } from "@calcom/types/Credential";
 import type { TimeRange, WorkingHours as WorkingHoursWithUserId } from "@calcom/types/schedule";
 import type { Ensure, Optional } from "@calcom/types/utils";
 import * as Sentry from "@sentry/nextjs";
 import { z } from "zod";
+import { resolveIgnoreAllDayEvents } from "@calcom/features/calendars/lib/ignoreAllDayEvents";
 import { detectEventTypeScheduleForUser } from "./detectEventTypeScheduleForUser";
 
 const log = logger.getSubLogger({ prefix: ["getUserAvailability"] });
@@ -129,6 +131,7 @@ export type GetUserAvailabilityInitialData = {
     allSelectedCalendars: SelectedCalendar[];
     userLevelSelectedCalendars: SelectedCalendar[];
     travelSchedules: TravelSchedule[];
+    metadata?: Prisma.JsonValue | null;
   } | null;
   eventType?: EventType;
   currentSeats?: CurrentSeats;
@@ -583,6 +586,17 @@ export class UserAvailabilityService {
 
     let busyTimes = [];
     try {
+      // Resolve the effective "ignore all-day events" policy: the per-event-type
+      // override takes precedence over the user-level global default.
+      const parsedUserMetadata = userMetadata.safeParse(user.metadata);
+      const globalIgnoreAllDayEvents = parsedUserMetadata.success
+        ? parsedUserMetadata.data?.ignoreAllDayEvents
+        : undefined;
+      const ignoreAllDayPolicy = resolveIgnoreAllDayEvents({
+        globalIgnoreAllDayEvents,
+        eventTypeOverride: eventType?.metadata?.ignoreAllDayEvents,
+      });
+
       const busyTimesService = getBusyTimesService();
       busyTimes = await busyTimesService.getBusyTimes({
         credentials: user.credentials,
@@ -602,6 +616,7 @@ export class UserAvailabilityService {
         bypassBusyCalendarTimes,
         silentlyHandleCalendarFailures,
         mode,
+        ignoreAllDayEvents: ignoreAllDayPolicy.effective,
       });
     } catch (error) {
       log.error(`Error fetching busy times for user ${username}:`, error);

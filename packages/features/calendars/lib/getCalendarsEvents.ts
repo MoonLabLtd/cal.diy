@@ -9,6 +9,7 @@ import { safeStringify } from "@calcom/lib/safeStringify";
 import { performance } from "@calcom/lib/server/perfObserver";
 import type { CalendarFetchMode, EventBusyDate, SelectedCalendar } from "@calcom/types/Calendar";
 import type { CredentialForCalendarService } from "@calcom/types/Credential";
+import { filterAllDayEvents } from "./ignoreAllDayEvents";
 import { normalizeTimezone } from "./timezone-conversion";
 
 const log = logger.getSubLogger({ prefix: ["getCalendarsEvents"] });
@@ -20,7 +21,8 @@ export const getCalendarsEventsWithTimezones = async (
   withCredentials: CredentialForCalendarService[],
   dateFrom: string,
   dateTo: string,
-  selectedCalendars: SelectedCalendar[]
+  selectedCalendars: SelectedCalendar[],
+  ignoreAllDayEvents = false
 ): Promise<(EventBusyDate & { timeZone: string })[][]> => {
   const calendarCredentials = withCredentials
     .filter((credential) => credential.type === "google_calendar")
@@ -77,9 +79,10 @@ export const getCalendarsEventsWithTimezones = async (
         selectedCalendars: passedSelectedCalendars,
         mode: "slots",
         fallbackToPrimary: allowFallbackToPrimary,
+        ...(ignoreAllDayEvents ? { ignoreAllDayEvents: true } : {}),
       })) || [];
 
-    return eventBusyDates.map((event) => ({
+    return filterAllDayEvents(eventBusyDates, ignoreAllDayEvents).map((event) => ({
       ...event,
       timeZone: normalizeTimezone(event.timeZone),
     }));
@@ -93,7 +96,8 @@ const getCalendarsEvents = async (
   dateFrom: string,
   dateTo: string,
   selectedCalendars: SelectedCalendar[],
-  mode: CalendarFetchMode
+  mode: CalendarFetchMode,
+  ignoreAllDayEvents = false
 ): Promise<EventBusyDate[][]> => {
   const calendarCredentials = withCredentials
     .filter((credential) => credential.type.endsWith("_calendar"))
@@ -187,6 +191,7 @@ const getCalendarsEvents = async (
       selectedCalendars: passedSelectedCalendars,
       mode,
       fallbackToPrimary: allowFallbackToPrimary,
+      ...(ignoreAllDayEvents ? { ignoreAllDayEvents: true } : {}),
     });
     performance.mark("eventBusyDatesEnd");
     performance.measure(
@@ -195,7 +200,7 @@ const getCalendarsEvents = async (
       "eventBusyDatesEnd"
     );
 
-    return eventBusyDates.map((a) => ({
+    return filterAllDayEvents(eventBusyDates, ignoreAllDayEvents).map((a) => ({
       ...a,
       source: `${appId}`,
     }));
