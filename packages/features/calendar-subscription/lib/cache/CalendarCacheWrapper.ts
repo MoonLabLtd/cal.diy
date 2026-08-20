@@ -1,4 +1,5 @@
 import type { ICalendarCacheEventRepository } from "@calcom/features/calendar-subscription/lib/cache/CalendarCacheEventRepository.interface";
+import { filterAllDayEvents } from "@calcom/features/calendars/lib/ignoreAllDayEvents";
 import logger from "@calcom/lib/logger";
 import { metrics } from "@sentry/nextjs";
 import type {
@@ -53,13 +54,14 @@ export class CalendarCacheWrapper implements Calendar {
    * - Results are merged into a single array.
    */
   async getAvailability(params: GetAvailabilityParams): Promise<EventBusyDate[]> {
-    const { dateFrom, dateTo, selectedCalendars } = params;
+    const { dateFrom, dateTo, selectedCalendars, ignoreAllDayEvents = false } = params;
 
     log.debug("getAvailability (mixed cache + original)", {
       dateFrom,
       dateTo,
       calendarIds: selectedCalendars.map((c) => c.id),
       calendarCount: selectedCalendars.length,
+      ignoreAllDayEvents,
     });
 
     if (!selectedCalendars?.length) return [];
@@ -83,10 +85,13 @@ export class CalendarCacheWrapper implements Calendar {
       const cacheDurationMs = performance.now() - cacheStartTime;
 
       results.push(
-        ...cached.map((event) => ({
-          ...event,
-          timeZone: event.timeZone ?? undefined,
-        }))
+        ...filterAllDayEvents(
+          cached.map((event) => ({
+            ...event,
+            timeZone: event.timeZone ?? undefined,
+          })),
+          ignoreAllDayEvents
+        )
       );
 
       metrics.count("calendar.cache.hit.calls", 1);
@@ -110,11 +115,12 @@ export class CalendarCacheWrapper implements Calendar {
         selectedCalendars: withoutSync,
         mode: params.mode,
         fallbackToPrimary: params.fallbackToPrimary,
+        ...(ignoreAllDayEvents ? { ignoreAllDayEvents: true } : {}),
       });
 
       const originalDurationMs = performance.now() - originalStartTime;
 
-      results.push(...original);
+      results.push(...filterAllDayEvents(original, ignoreAllDayEvents));
 
       metrics.count("calendar.cache.miss.calls", 1);
       metrics.distribution("calendar.cache.miss.duration_ms", originalDurationMs);
@@ -140,13 +146,14 @@ export class CalendarCacheWrapper implements Calendar {
    * - Results are merged into a single array with `{ start, end, timeZone }` format.
    */
   async getAvailabilityWithTimeZones(params: GetAvailabilityParams): Promise<EventBusyDate[]> {
-    const { dateFrom, dateTo, selectedCalendars } = params;
+    const { dateFrom, dateTo, selectedCalendars, ignoreAllDayEvents = false } = params;
 
     log.debug("getAvailabilityWithTimeZones (mixed cache + original)", {
       dateFrom,
       dateTo,
       calendarIds: selectedCalendars.map((c) => c.id),
       calendarCount: selectedCalendars.length,
+      ignoreAllDayEvents,
     });
 
     if (!selectedCalendars?.length) return [];
@@ -169,11 +176,15 @@ export class CalendarCacheWrapper implements Calendar {
       const cacheDurationMs = performance.now() - cacheStartTime;
 
       results.push(
-        ...cached.map(({ start, end, timeZone }) => ({
-          start,
-          end,
-          timeZone: timeZone || "UTC",
-        }))
+        ...filterAllDayEvents(
+          cached.map(({ start, end, timeZone, isAllDay }) => ({
+            start,
+            end,
+            timeZone: timeZone || "UTC",
+            isAllDay,
+          })),
+          ignoreAllDayEvents
+        )
       );
 
       metrics.count("calendar.cache.hit.timezone.calls", 1);
@@ -190,11 +201,12 @@ export class CalendarCacheWrapper implements Calendar {
         selectedCalendars: withoutSync,
         mode: params.mode,
         fallbackToPrimary: params.fallbackToPrimary,
+        ...(ignoreAllDayEvents ? { ignoreAllDayEvents: true } : {}),
       });
 
       const originalDurationMs = performance.now() - originalStartTime;
 
-      if (original?.length) results.push(...original);
+      if (original?.length) results.push(...filterAllDayEvents(original, ignoreAllDayEvents));
 
       metrics.count("calendar.cache.miss.timezone.calls", 1);
       metrics.distribution("calendar.cache.miss.timezone.duration_ms", originalDurationMs);

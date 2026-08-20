@@ -370,6 +370,131 @@ describe("getCalendarsEvents", () => {
   });
 });
 
+describe("getCalendarsEvents ignoreAllDayEvents", () => {
+  let credential: CredentialPayload;
+
+  beforeEach(() => {
+    vi.spyOn(logger.constructor.prototype, "debug");
+
+    credential = {
+      id: 303,
+      type: "google_calendar",
+      key: {
+        scope: "example scope",
+        token_type: "Bearer",
+        expiry_date: Date.now() + 84000,
+        access_token: "access token",
+        refresh_token: "refresh token",
+      },
+      userId: 808,
+      teamId: null,
+      user: {
+        email: "test@example.com",
+      },
+      appId: "exampleApp",
+      invalid: false,
+      delegationCredentialId: null,
+    };
+  });
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+  });
+
+  function buildSelected(integration: string): SelectedCalendar {
+    return buildSelectedCalendar({
+      credentialId: 100,
+      externalId: "externalId",
+      integration,
+      userId: 200,
+      id: "id",
+    });
+  }
+
+  it("passes ignoreAllDayEvents to the provider when enabled", async () => {
+    mockGoogleGetAvailability.mockResolvedValueOnce([]);
+
+    await getCalendarsEvents(
+      [buildRegularCredential(credential)],
+      "2010-12-01",
+      "2010-12-04",
+      [buildSelected("google_calendar")],
+      "slots",
+      true
+    );
+
+    expect(mockGoogleGetAvailability).toHaveBeenCalledWith({
+      dateFrom: "2010-12-01",
+      dateTo: "2010-12-04",
+      selectedCalendars: [buildSelected("google_calendar")],
+      mode: "slots",
+      fallbackToPrimary: false,
+      ignoreAllDayEvents: true,
+    });
+  });
+
+  it("filters all-day events out when ignoreAllDayEvents is enabled", async () => {
+    const availability: EventBusyDate[] = [
+      {
+        start: new Date(2010, 11, 2),
+        end: new Date(2010, 11, 3),
+        isAllDay: true,
+      },
+      {
+        start: new Date(2010, 11, 2, 4),
+        end: new Date(2010, 11, 2, 16),
+      },
+    ];
+
+    mockGoogleGetAvailability.mockResolvedValueOnce(availability);
+
+    const result = await getCalendarsEvents(
+      [buildRegularCredential(credential)],
+      "2010-12-01",
+      "2010-12-04",
+      [buildSelected("google_calendar")],
+      "slots",
+      true
+    );
+
+    expect(result).toEqual([
+      [
+        {
+          ...availability[1],
+          source: "exampleApp",
+        },
+      ],
+    ]);
+  });
+
+  it("keeps all-day events when ignoreAllDayEvents is disabled (regression guard)", async () => {
+    const availability: EventBusyDate[] = [
+      {
+        start: new Date(2010, 11, 2),
+        end: new Date(2010, 11, 3),
+        isAllDay: true,
+      },
+    ];
+
+    mockGoogleGetAvailability.mockResolvedValueOnce(availability);
+
+    const result = await getCalendarsEvents(
+      [buildRegularCredential(credential)],
+      "2010-12-01",
+      "2010-12-04",
+      [buildSelected("google_calendar")],
+      "slots"
+    );
+
+    expect(result).toEqual([
+      availability.map((av) => ({
+        ...av,
+        source: "exampleApp",
+      })),
+    ]);
+  });
+});
+
 describe("getCalendarsEventsWithTimezones", () => {
   let credential: CredentialPayload;
 

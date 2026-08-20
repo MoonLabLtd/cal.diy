@@ -218,6 +218,118 @@ describe("CalendarCacheWrapper", () => {
         new Date("2025-01-02")
       );
     });
+
+    it("should filter out cached all-day events when ignoreAllDayEvents is enabled", async () => {
+      const selectedCalendars: IntegrationCalendar[] = [
+        {
+          id: "cal-1",
+          externalId: "ext-1",
+          integration: "google_calendar",
+          syncToken: "token-1",
+          syncSubscribedAt: new Date(),
+        },
+      ];
+
+      const cachedEvents = [
+        { start: new Date("2025-01-01T10:00:00Z"), end: new Date("2025-01-01T11:00:00Z") },
+        {
+          start: new Date("2025-01-01T00:00:00Z"),
+          end: new Date("2025-01-02T00:00:00Z"),
+          isAllDay: true,
+        },
+      ];
+
+      vi.mocked(mockRepository.findAllBySelectedCalendarIdsBetween).mockResolvedValue(cachedEvents);
+
+      const result = await wrapper.getAvailability({
+        dateFrom: "2025-01-01",
+        dateTo: "2025-01-02",
+        selectedCalendars,
+        mode: "slots",
+        ignoreAllDayEvents: true,
+      });
+
+      expect(result).toEqual([cachedEvents[0]]);
+    });
+
+    it("should keep cached all-day events when ignoreAllDayEvents is disabled (regression guard)", async () => {
+      const selectedCalendars: IntegrationCalendar[] = [
+        {
+          id: "cal-1",
+          externalId: "ext-1",
+          integration: "google_calendar",
+          syncToken: "token-1",
+          syncSubscribedAt: new Date(),
+        },
+      ];
+
+      const cachedEvents = [
+        {
+          start: new Date("2025-01-01T10:00:00Z"),
+          end: new Date("2025-01-01T11:00:00Z"),
+        },
+        {
+          start: new Date("2025-01-01T00:00:00Z"),
+          end: new Date("2025-01-02T00:00:00Z"),
+          isAllDay: true,
+        },
+      ];
+
+      vi.mocked(mockRepository.findAllBySelectedCalendarIdsBetween).mockResolvedValue(cachedEvents);
+
+      const result = await wrapper.getAvailability({
+        dateFrom: "2025-01-01",
+        dateTo: "2025-01-02",
+        selectedCalendars,
+        mode: "slots",
+      });
+
+      expect(result).toEqual(cachedEvents);
+    });
+
+    it("should filter all-day events from the original calendar when ignoreAllDayEvents is enabled", async () => {
+      const selectedCalendars: IntegrationCalendar[] = [
+        {
+          id: "cal-1",
+          externalId: "ext-1",
+          integration: "google_calendar",
+          syncToken: null,
+          syncSubscribedAt: null,
+        },
+      ];
+
+      const originalEvents = [
+        {
+          start: new Date("2025-01-01T09:00:00Z"),
+          end: new Date("2025-01-01T10:00:00Z"),
+        },
+        {
+          start: new Date("2025-01-01T00:00:00Z"),
+          end: new Date("2025-01-02T00:00:00Z"),
+          isAllDay: true,
+        },
+      ];
+
+      vi.mocked(mockOriginalCalendar.getAvailability).mockResolvedValue(originalEvents);
+
+      const result = await wrapper.getAvailability({
+        dateFrom: "2025-01-01",
+        dateTo: "2025-01-02",
+        selectedCalendars,
+        mode: "slots",
+        ignoreAllDayEvents: true,
+      });
+
+      expect(result).toEqual([originalEvents[0]]);
+      expect(mockOriginalCalendar.getAvailability).toHaveBeenCalledWith({
+        dateFrom: "2025-01-01",
+        dateTo: "2025-01-02",
+        selectedCalendars,
+        mode: "slots",
+        fallbackToPrimary: undefined,
+        ignoreAllDayEvents: true,
+      });
+    });
   });
 
   describe("getAvailabilityWithTimeZones", () => {

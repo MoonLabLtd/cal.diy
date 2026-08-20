@@ -3,6 +3,7 @@ import { router } from "../../../trpc";
 import { ZConnectedCalendarsInputSchema } from "./connectedCalendars.schema";
 import { ZSetDestinationCalendarInputSchema } from "./setDestinationCalendar.schema";
 import { ZSetDestinationReminderInputSchema } from "./setDestinationReminder.schema";
+import { ZUpdateGlobalCalendarSettingsInputSchema } from "./updateGlobalCalendarSettings.schema";
 
 export const calendarsRouter = router({
   connectedCalendars: authedProcedure.input(ZConnectedCalendarsInputSchema).query(async ({ ctx, input }) => {
@@ -25,5 +26,21 @@ export const calendarsRouter = router({
       const { setDestinationReminderHandler } = await import("./setDestinationReminder.handler");
 
       return setDestinationReminderHandler({ ctx, input });
+    }),
+
+  getGlobalCalendarSettings: authedProcedure.query(async ({ ctx }) => {
+    const { getGlobalCalendarSettingsHandler } = await import("./getGlobalCalendarSettings.handler");
+
+    return getGlobalCalendarSettingsHandler({ ctx });
+  }),
+
+  updateGlobalCalendarSettings: authedProcedure
+    .input(ZUpdateGlobalCalendarSettingsInputSchema)
+    .mutation(async ({ ctx, input }) => {
+      const { updateGlobalCalendarSettingsHandler } = await import(
+        "./updateGlobalCalendarSettings.handler"
+      );
+
+      return updateGlobalCalendarSettingsHandler({ ctx, input });
     }),
 });

@@ -1,7 +1,11 @@
 import { describe, it, expect } from "vitest";
 import z from "zod";
 
-import { excludeOrRequireEmailSchema } from "./zod-utils";
+import {
+  EventTypeMetaDataSchema,
+  excludeOrRequireEmailSchema,
+  userMetadata,
+} from "./zod-utils";
 
 describe("excludeOrRequireEmailSchema", () => {
   const parse = (input: string) => z.object({ v: excludeOrRequireEmailSchema }).safeParse({ v: input });
@@ -87,5 +91,50 @@ describe("excludeOrRequireEmailSchema", () => {
     it("rejects Unicode domains (ASCII-only)", () => {
       expect(parse("münchen.de").success).toBe(false);
     });
+  });
+});
+
+describe("EventTypeMetaDataSchema.ignoreAllDayEvents", () => {
+  it("accepts the three valid override values", () => {
+    expect(EventTypeMetaDataSchema.parse({ ignoreAllDayEvents: "global" })).toMatchObject({
+      ignoreAllDayEvents: "global",
+    });
+    expect(EventTypeMetaDataSchema.parse({ ignoreAllDayEvents: "ignore" })).toMatchObject({
+      ignoreAllDayEvents: "ignore",
+    });
+    expect(EventTypeMetaDataSchema.parse({ ignoreAllDayEvents: "include" })).toMatchObject({
+      ignoreAllDayEvents: "include",
+    });
+  });
+
+  it("rejects invalid override values", () => {
+    expect(() => EventTypeMetaDataSchema.parse({ ignoreAllDayEvents: "invalid" })).toThrow();
+  });
+
+  it("treats the field as optional", () => {
+    expect(EventTypeMetaDataSchema.parse({})).toMatchObject({});
+  });
+
+  it("allows null metadata", () => {
+    expect(EventTypeMetaDataSchema.parse(null)).toBeNull();
+  });
+});
+
+describe("userMetadata.ignoreAllDayEvents", () => {
+  it("accepts a boolean value", () => {
+    expect(userMetadata.parse({ ignoreAllDayEvents: true })).toMatchObject({
+      ignoreAllDayEvents: true,
+    });
+    expect(userMetadata.parse({ ignoreAllDayEvents: false })).toMatchObject({
+      ignoreAllDayEvents: false,
+    });
+  });
+
+  it("treats the field as optional", () => {
+    expect(userMetadata.parse({})).toMatchObject({});
+  });
+
+  it("defaults to null when metadata is null", () => {
+    expect(userMetadata.parse(null)).toBeNull();
   });
 });

@@ -76,6 +76,7 @@ describe("CalendarCacheEventRepository", () => {
           start: true,
           end: true,
           timeZone: true,
+          isAllDay: true,
         },
       });
 
