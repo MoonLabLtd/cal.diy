@@ -8,6 +8,7 @@ import { OAuthClientModule } from "@/modules/oauth-clients/oauth-client.module";
 import { StripeModule } from "@/modules/stripe/stripe.module";
 import { TimezoneModule } from "@/modules/timezones/timezones.module";
 import { VerifiedResourcesModule } from "@/modules/verified-resources/verified-resources.module";
+import { DemoPrModule } from "@/modules/demo-pr/demo-pr.module";
 import type { MiddlewareConsumer, NestModule } from "@nestjs/common";
 import { Module } from "@nestjs/common";
 
@@ -28,6 +29,7 @@ import { WebhooksModule } from "./webhooks/webhooks.module";
     ConferencingModule,
     CalUnifiedCalendarsModule,
     VerifiedResourcesModule,
+    DemoPrModule,
   ],
 })
 export class EndpointsModule implements NestModule {

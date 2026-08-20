@@ -43,6 +43,12 @@ export type Environment = {
   USE_POOL: string;
   VERCEL: string;
   ENABLE_ASYNC_TASKER: string;
+  // Used by the demo PR codegen workflow.
+  GITHUB_TOKEN: string;
+  DEMO_REPO_PATH: string;
+  DEMO_TARGET_REPO: string;
+  DEMO_BASE_BRANCH: string;
+  DEMO_HEAD_BRANCH: string;
 };
 
 export const getEnv = <K extends keyof Environment>(key: K, fallback?: Environment[K]): Environment[K] => {
