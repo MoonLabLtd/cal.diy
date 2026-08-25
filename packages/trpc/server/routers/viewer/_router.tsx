@@ -11,6 +11,7 @@ import { availabilityRouter } from "./availability/_router";
 import { bookingsRouter } from "./bookings/_router";
 import { calendarsRouter } from "./calendars/_router";
 import { calVideoRouter } from "./calVideo/_router";
+import { clientsRouter } from "./clients/_router";
 import { credentialsRouter } from "./credentials/_router";
 import { deploymentSetupRouter } from "./deploymentSetup/_router";
 import { eventTypesRouter } from "./eventTypes/_router";
@@ -35,6 +36,7 @@ export const viewerRouter = router({
   auth: authRouter,
   deploymentSetup: deploymentSetupRouter,
   bookings: bookingsRouter,
+  clients: clientsRouter,
   calendars: calendarsRouter,
   calVideo: calVideoRouter,
   credentials: credentialsRouter,
