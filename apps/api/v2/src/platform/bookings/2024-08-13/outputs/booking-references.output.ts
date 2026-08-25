@@ -11,17 +11,10 @@ export class BookingReference {
   type!: string;
 
   @IsString()
-  @ApiProperty({
+  @ApiPropertyOptional({
     description: "The event uid of the booking",
   })
-  eventUid!: string;
-
-  @IsString()
-  @ApiProperty({
-    description: "The id of the calendar the event is created in",
-    nullable: true,
-  })
-  destinationCalendarId!: string | null;
+  uid?: string;
 
   @IsNumber()
   @ApiProperty({
