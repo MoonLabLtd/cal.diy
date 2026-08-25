@@ -7,6 +7,7 @@ import {
   validateCustomEventName,
 } from "@calcom/platform-libraries/event-types";
 import {
+  CalVideoSettings,
   CreateEventTypeInput_2024_06_14,
   DestinationCalendar_2024_06_14,
   InputBookingField_2024_06_14,
@@ -677,7 +678,10 @@ export class InputEventTypesService_2024_06_14 {
     }
 
     // Extract sendTranscriptionEmails from calVideoSettings and map to canSendCalVideoTranscriptionEmails
-    const { sendTranscriptionEmails, ...restCalVideoSettings } = calVideoSettings;
+    const calVideoSettingsWithTranscription = calVideoSettings as CalVideoSettings & {
+      sendTranscriptionEmails?: boolean;
+    };
+    const { sendTranscriptionEmails, ...restCalVideoSettings } = calVideoSettingsWithTranscription;
 
     const hasOtherSettings = Object.keys(restCalVideoSettings).length > 0;
 

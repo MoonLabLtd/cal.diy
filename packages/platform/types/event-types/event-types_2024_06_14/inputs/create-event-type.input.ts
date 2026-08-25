@@ -185,14 +185,6 @@ export class CalVideoSettings {
     description: "If true, the organizer will not be able to receive transcription of the meeting",
   })
   disableTranscriptionForOrganizer?: boolean;
-
-  @IsOptional()
-  @IsBoolean()
-  @DocsPropertyOptional({
-    description: "Send emails with the transcription of the Cal Video after the meeting ends.",
-    default: true,
-  })
-  sendTranscriptionEmails?: boolean;
 }
 
 @CantHaveRecurrenceAndBookerActiveBookingsLimit()

@@ -8382,11 +8382,6 @@
           "disableTranscriptionForOrganizer": {
             "type": "boolean",
             "description": "If true, the organizer will not be able to receive transcription of the meeting"
-          },
-          "sendTranscriptionEmails": {
-            "type": "boolean",
-            "description": "Send emails with the transcription of the Cal Video after the meeting ends.",
-            "default": true
           }
         }
       },
@@ -11951,11 +11946,7 @@
         "required": [
           "id",
           "integration",
-          "externalId",
-          "primaryEmail",
-          "userId",
-          "eventTypeId",
-          "credentialId"
+          "externalId"
         ]
       },
       "ConnectedCalendarsData": {
@@ -14244,21 +14235,16 @@
             "type": "string",
             "description": "The type of the booking reference"
           },
-          "eventUid": {
+          "uid": {
             "type": "string",
             "description": "The event uid of the booking"
-          },
-          "destinationCalendarId": {
-            "type": "string",
-            "nullable": true,
-            "description": "The id of the calendar the event is created in"
           },
           "id": {
             "type": "number",
             "description": "The id of the booking reference"
           }
         },
-        "required": ["type", "eventUid", "destinationCalendarId", "id"]
+        "required": ["type", "id"]
       },
       "BookingReferencesOutput_2024_08_13": {
         "type": "object",
